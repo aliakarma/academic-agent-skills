@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="Academic Agent Skills Footer Banner">
+  <defs>
+    <clipPath id="footerClip">
+      <rect x="2" y="2" width="1196" height="96" rx="14" ry="14" />
+    </clipPath>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B1020" />
+    </linearGradient>
+    <linearGradient id="footerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0" />
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </linearGradient>
+    <filter id="footerGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <rect x="0" y="0" width="1200" height="100" fill="url(#footerBg)" />
+    <rect x="0" y="2" width="1200" height="2.5" fill="url(#footerLine)" />
+    <circle cx="100" cy="3.2" r="3" fill="#22D3EE" filter="url(#footerGlow)">
+      <animate attributeName="cx" values="100;1100;100" dur="8s" repeatCount="indefinite" />
+      <animate attributeName="fill" values="#22D3EE;#6366F1;#10B981;#22D3EE" dur="8s" repeatCount="indefinite" />
+    </circle>
+
+    <text x="600" y="45" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.2">
+      Academic Agent Skills
+    </text>
+    <text x="600" y="72" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', -apple-system, Roboto, sans-serif" font-size="14" font-weight="400">
+      25 research skills · Single canonical source in skills/ · Agent Skills specification · MIT License
+    </text>
+  </g>
+  <rect x="2" y="2" width="1196" height="96" rx="14" ry="14" fill="none" stroke="#1E293B" stroke-width="1.5" />
+</svg>
