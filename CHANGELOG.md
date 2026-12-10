@@ -4,6 +4,20 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `CITATION.cff` and a Citation section in the README, so GitHub shows "Cite this repository".
+- CI runs the test job on Python 3.10 as well as 3.12, matching the README's "Python 3.10+" claim.
+- `tests/test_public_release.py` checks that every skill count in the README matches `skills/`, and that the
+  version in the README badge, its BibTeX entry, `CITATION.cff`, and `CHANGELOG.md` matches `plugin.json`.
+
+### Changed
+
+- README: removed the hard-coded test-count badge and test counts (the CI badge shows the test status).
+- `docs/assets/paper-cycle-pipeline.gif` re-encoded at 10 fps with a 64-colour palette (1.7 MB to 0.9 MB).
+
 ## [1.1.0] - 2026-11-19
 
 ### Removed

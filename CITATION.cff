@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these skills in your research, please cite them as below."
+type: software
+title: "Academic Agent Skills"
+abstract: >-
+  Agent skills for academic research and scientific publishing: research gaps, literature review,
+  manuscript drafting and polishing, peer review, reviewer responses, reference verification,
+  writing and integrity audits, figures, slides, and venue conversion.
+authors:
+  - given-names: Ali
+    family-names: Akarma
+    alias: aliakarma
+version: 1.1.0
+date-released: 2026-11-19
+license: MIT
+repository-code: "https://github.com/aliakarma/academic-agent-skills"
+url: "https://github.com/aliakarma/academic-agent-skills"
+keywords:
+  - academic
+  - research
+  - scientific-writing
+  - peer-review
+  - latex
+  - agent-skills

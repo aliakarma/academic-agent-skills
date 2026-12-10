@@ -77,6 +77,19 @@ def test_catalog_readme_and_filesystem_counts_agree():
     table = readme.split(generate_catalog.README_START)[1].split(generate_catalog.README_END)[0]
     assert len(re.findall(r"^\| \[`", table, flags=re.M)) == n
     assert len(re.findall(r"^\| \[`", catalog, flags=re.M)) == n
+    # Every hand-written skill count in the README (prose, badge, alt text) must match the filesystem.
+    counts = re.findall(r"(\d+)\*{0,2} (?:research )?skills\b|Skills-(\d+)%20", readme)
+    assert counts and {a or b for a, b in counts} == {str(n)}
+
+
+def test_release_version_agrees_everywhere():
+    version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert f"Version-{version}-" in readme
+    assert f"version = {{{version}}}" in readme          # BibTeX entry in the Citation section
+    assert re.search(rf"^version: {re.escape(version)}$", citation, flags=re.M)
+    assert f"## [{version}]" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_plugin_discovers_exactly_the_public_collection():

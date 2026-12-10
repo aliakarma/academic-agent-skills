@@ -13,9 +13,6 @@
   <a href="docs/SKILLS_CATALOG.md">
     <img src="https://img.shields.io/badge/Skills-25%20across%208%20categories-10B981?style=for-the-badge&logo=bookstack&logoColor=white" alt="25 Skills across 8 categories" />
   </a>
-  <a href="tests/">
-    <img src="https://img.shields.io/badge/PyTest-86%20passing-6366F1?style=for-the-badge&logo=pytest&logoColor=white" alt="86 tests passing" />
-  </a>
   <a href="https://agentskills.io/specification">
     <img src="https://img.shields.io/badge/Format-Agent%20Skills-38BDF8?style=for-the-badge&logo=markdown&logoColor=white" alt="Agent Skills Format" />
   </a>
@@ -432,9 +429,9 @@ academic-agent-skills/
 │   ├── assets/       Animated SVG banners, dividers, and pipeline GIF
 │   └── images/       Workflow and skill overview diagrams
 ├── scripts/          Repository tooling: validate_skills.py and generate_catalog.py
-├── tests/            Pytest suite (86 tests covering structure, links, BibTeX verifier, and privacy rules)
+├── tests/            Pytest suite (covering structure, links, BibTeX verifier, and privacy rules)
 ├── notebook/         Google Colab & Jupyter front end (BibTeX_DOI_Verifier.ipynb)
-├── .claude-plugin/   Claude Code plugin.json (v1.1.0) and marketplace.json manifests
+├── .claude-plugin/   Claude Code plugin.json and marketplace.json manifests
 └── .github/          CI validation workflow (validate.yml) and issue templates
 ```
 
@@ -451,7 +448,7 @@ To run the full validation suite locally:
 pip install -r requirements-dev.txt
 python scripts/validate_skills.py          # spec compliance, manifests, doc links, privacy rules
 python scripts/generate_catalog.py --check # verifies README.md & docs/SKILLS_CATALOG.md are current
-python -m pytest tests -v -rs              # runs all 86 automated tests
+python -m pytest tests -v -rs              # runs the full automated test suite
 ```
 
 Optional CLI checks when Node.js or Claude Code are installed:
@@ -502,6 +499,18 @@ npx skills add . --list
 - **Contributing:** New skills, bug fixes, and agent compatibility reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/PUBLIC_RELEASE_PRIVACY_AUDIT.md](docs/PUBLIC_RELEASE_PRIVACY_AUDIT.md) before opening a pull request.
 - **Security & Privacy:** Skills execute with the permissions of the host assistant. Inspect `SKILL.md` and bundled scripts before installing—especially skills that access public bibliographic/journal APIs (`finding-gap`, `literature-review`, `reference-verify`, `research-auditor`, `paper-format-converter`). Report vulnerabilities privately via GitHub Security Advisories as described in [SECURITY.md](SECURITY.md).
 - **License:** Released under the [MIT License](LICENSE) (since v1.1.0; v1.0.0 releases remain under CC BY 4.0). Third-party materials retain their respective licenses, and the ASD-STE100 specification is not included. See [docs/LICENSE_AND_ATTRIBUTION.md](docs/LICENSE_AND_ATTRIBUTION.md) for scope and attribution guidance.
+- **Citation:** If these skills support your research, please cite the repository. GitHub's **"Cite this repository"** button (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX; the BibTeX entry is:
+
+  ```bibtex
+  @software{akarma_academic_agent_skills,
+    author  = {Akarma, Ali},
+    title   = {Academic Agent Skills},
+    version = {1.1.0},
+    year    = {2026},
+    license = {MIT},
+    url     = {https://github.com/aliakarma/academic-agent-skills}
+  }
+  ```
 - **Acknowledgments:** Built on the [Agent Skills specification](https://agentskills.io/specification), distributed via the [Vercel Skills CLI](https://github.com/vercel-labs/skills), and packaged for [Claude Code plugins](https://code.claude.com/docs/en/plugins).
 
 <div align="center">
