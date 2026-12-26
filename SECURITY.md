@@ -24,9 +24,11 @@ install a skill:
 
 - Read its `SKILL.md` and any script it tells the agent to run.
 - Note the skills that use the network (`literature-review`, `reference-verify`, `finding-gap`, `research-auditor`,
-  `paper-format-converter`).
+  `math-audit`, `math-lean`, `paper-format-converter`).
 - `paper-format-converter` downloads publisher templates. It extracts archives only through its
   `scripts/safe_extract.py` and never runs downloaded scripts.
+- `math-fix` and `math-lean` commit to a new branch, and their first commit takes in your uncommitted work. They do not
+  push. `math-lean` downloads Mathlib and asks before it installs Lean.
 - `paper-to-pptx` runs a bundled PowerShell script with `-ExecutionPolicy Bypass` to export slides through PowerPoint.
 
 The repository's own scripts (`scripts/validate_skills.py`, `scripts/generate_catalog.py`) read files only, except that

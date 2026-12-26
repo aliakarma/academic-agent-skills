@@ -5,7 +5,7 @@ description: Use when a research or paper task spans more than one academic skil
 
 # Research Workflow Map
 
-This skill routes work across the 24 academic skills in this collection. It holds the run order, what each skill needs as input, and what it hands on. It does no research or writing itself. Pick the entry point, then invoke the named skills with the Skill tool and follow their own workflows.
+This skill routes work across the 27 academic skills in this collection. It holds the run order, what each skill needs as input, and what it hands on. It does no research or writing itself. Pick the entry point, then invoke the named skills with the Skill tool and follow their own workflows.
 
 **Rule:** every skill's own `## Related skills` section agrees with this map. When a needed skill is not installed, say so and continue with what the current skill can do alone. Never fake its output.
 
@@ -44,7 +44,12 @@ These skills sit outside the paper cycle. Run them when the task calls for them.
 | `paper-to-pptx` | Make a PowerPoint deck from a paper, report, or similar document |
 | `paper-format-converter` | Move a paper from one journal or conference format to another |
 | `readme-improvement` | Improve a repository README so it is professional and matches the project |
+| `math-audit` | Check a paper's proofs, equations, reported numbers, code, and citations, without editing it |
+| `math-fix` | Fix the issues that `math-audit` confirmed, and every claim that depends on them |
+| `math-lean` | Prove the paper's most important or doubtful theorems in Lean 4, after `math-audit` |
 | `asd-ste100` | Make an easy-to-read HTML explainer of a paper, project, or codebase in Simplified Technical English. The user must first download the ASD-STE100 PDF from the official ASD website and supply it |
+
+`math-audit`, `math-fix`, `math-lean`, `paper-format-converter`, and `asd-ste100` are manual only: do not start them yourself. Tell the user which command to type. Each math skill ends with a `NEXT STEP` line that names the next one.
 
 ## Who calls whom
 
@@ -73,6 +78,9 @@ These skills sit outside the paper cycle. Run them when the task calls for them.
 | paper-to-pptx | a paper or report | figure-rebuild, Anthropic `pptx` skill (required, not in this collection) | none |
 | paper-format-converter | a paper and a target venue | figure-rebuild | universal-manuscript-polish, journal-cover-letter |
 | readme-improvement | a repository README | none | none |
+| math-audit | a paper with its code and raw results | reference-verify | math-fix, math-lean |
+| math-fix | `audit/ledger.csv` and `audit/REPORT.md` from math-audit | math-audit scripts (required), universal-manuscript-polish (required), reference-verify, response-to-reviewer | math-audit, math-lean |
+| math-lean | the ledger from math-audit, and math-fix when a theorem has an error | math-audit scripts (required), math-fix (required), universal-manuscript-polish | math-audit |
 | asd-ste100 | a paper, project, or codebase, plus your own ASD-STE100 PDF | none | none |
 
 "Required" means the skill runs files from the other skill's folder, so install both. All other links are hand-offs: run or offer them when the task calls for them.
@@ -89,6 +97,7 @@ These skills sit outside the paper cycle. Run them when the task calls for them.
 | "We got reviews from the journal" | manuscript-revision | response-to-reviewer, highlighted-pdf-from-reviews |
 | "Rejected, send it to another journal" | paper-format-converter | universal-manuscript-polish, journal-cover-letter |
 | "Build the code for this paper" | paper-to-project-report | project-report-to-github, repo-forensic-audit, readme-improvement |
+| "Check the math in my paper" | math-audit (the user types it) | math-fix, math-lean |
 | "Make slides from this paper" | paper-to-pptx | none |
 
 ## Common mistakes

@@ -1,7 +1,7 @@
 # Skills Audit
 
 Audit of the skill collection prepared for release 1.0.0, dated 2026-11-07. It records what was checked, what was
-changed to make the skills portable and publishable, and what is still open.
+changed to make the skills portable and publishable, and what is still open. The inventory and the metadata checks were refreshed for release 1.2.0 on 2026-12-26.
 
 Method: a full file inventory, YAML parsing of every `SKILL.md`, a reading of each `SKILL.md` and of the reference
 files relevant to each finding, pattern scans of every public file (paths, secrets, personal data, tool names,
@@ -15,7 +15,7 @@ Depth: every `SKILL.md` frontmatter was parsed and every body was scanned. Long 
 
 ## 1. Inventory
 
-**25 skills** and 159 published files under `skills/`. Generated cache folders (`__pycache__`, `.mypy_cache`,
+**28 skills** and 164 published files under `skills/`. Generated cache folders (`__pycache__`, `.mypy_cache`,
 `.ruff_cache`) are excluded by `.gitignore`.
 
 | Skill | Purpose | Files | Scripts | SKILL.md lines | Frontmatter beyond name and description |
@@ -30,17 +30,20 @@ Depth: every `SKILL.md` frontmatter was parsed and every body was scanned. Long 
 | journal-cover-letter | One-page journal submission cover letter compiled and checked as LaTeX/PDF | 8 | 1 | 104 | argument-hint |
 | literature-review | Read-only field review, gap validation, and novelty assessment in `literature_review.md` | 20 | 11 | 254 | none |
 | manuscript-revision | Reviewer-driven revision of every comment, with requested experiments and a completion gate | 3 | 1 | 134 | none |
+| math-audit | One evidence-backed verdict per theorem, equation, number, and citation in `audit/` | 2 | 1 | 167 | argument-hint, disable-model-invocation |
+| math-fix | Issues recorded by `math-audit` fixed, with every dependent claim | 1 | 0 | 106 | argument-hint, disable-model-invocation |
+| math-lean | Theorems of an audited paper verified in Lean 4 with Mathlib | 2 | 1 | 182 | argument-hint, disable-model-invocation |
 | nanobanana-prompt-generator | NanoBanana prompts for every non-results TikZ diagram, with a user guide | 2 | 1 | 175 | none |
 | paper-format-converter | Manuscript converted to a venue's official template | 8 | 2 | 147 | argument-hint, disable-model-invocation |
 | paper-to-pptx | Paper-faithful 15-slide PowerPoint deck | 7 | 3 | 100 | none |
 | paper-to-project-report | Paper to engineering spec `PROJECT_REPORT.md` | 5 | 1 | 62 | none |
 | peer-review | Simulated three-reviewer journal review with meta-review | 3 | 0 | 349 | none |
 | project-report-to-github | Tested research repository built from a project report | 4 | 1 | 70 | none |
-| readme-improvement | README.md upgraded without changing technical meaning | 1 | 0 | 313 | none |
+| readme-improvement | README.md upgraded without changing technical meaning, with animated visuals | 1 | 0 | 396 | none |
 | reference-verify | One reference verified and returned as corrected BibTeX; a whole `.bib` triaged by script | 5 | 3 | 112 | none |
 | repair-paper | Manuscript revised against an existing `audit.md` | 4 | 2 | 69 | none |
 | repo-forensic-audit | Research-repository integrity and reproducibility audit | 5 | 0 | 221 | none |
-| research-workflow-map | Run order and links between all skills, with request routing | 1 | 0 | 105 | none |
+| research-workflow-map | Run order and links between all skills, with request routing | 1 | 0 | 114 | none |
 | research-auditor | Pre-submission diagnosis of claims, gap, prior work, journal fit | 5 | 0 | 150 | none |
 | response-to-reviewer | Point-by-point response letter with checking scripts | 8 | 5 | 99 | none |
 | text-humanizer | Academic and professional prose revision and critique | 12 | 1 | 174 | none |
@@ -61,9 +64,9 @@ test, or CI file. Each skill folder followed the Agent Skills layout (`SKILL.md`
 | literature-review | `name: Literature-Review` was not lowercase and did not match the folder | name format, name = folder | Fixed |
 | figure-rebuild | Description was 1,248 characters | description at most 1,024 | Fixed. Trigger list moved to the body |
 | 10 skills | Hard-coded `~/.claude/skills/...` paths | repository portability rule | Fixed (Section 4) |
-| asd-ste100, idea-to-paper, paper-format-converter | Claude Code fields `argument-hint`, `disable-model-invocation`, `user-invocable` | `skills-ref` rejects unexpected fields | Kept on purpose. Reported as warnings |
+| asd-ste100, idea-to-paper, journal-cover-letter, math-audit, math-fix, math-lean, paper-format-converter | Claude Code fields `argument-hint`, `disable-model-invocation`, `user-invocable` | `skills-ref` rejects unexpected fields | Kept on purpose. Reported as warnings |
 
-Other checks passed: every skill folder has a `SKILL.md`, all frontmatter parses as YAML, all 23 names are unique and
+Other checks passed: every skill folder has a `SKILL.md`, all frontmatter parses as YAML, all 28 names are unique and
 match their folders, every description is between 40 and 1,024 characters, no `SKILL.md` exceeds 500 lines, no file
 or folder is empty, and every resource that a `SKILL.md` names exists.
 
@@ -75,7 +78,9 @@ or folder is empty, and every resource that a `SKILL.md` names exists.
 2. **Wrong-case sibling path (fixed).** `idea-to-paper` pointed at `Literature-Review/scripts`. The folder is
    `literature-review`.
 3. **Cross-skill dependencies.** `idea-to-paper` needs `literature-review` and `universal-manuscript-polish`.
-   `repair-paper` needs `universal-manuscript-polish`. `audit-paper` optionally reads `text-humanizer`. Documented in
+   `repair-paper` needs `universal-manuscript-polish`. `math-fix` needs `math-audit` and
+   `universal-manuscript-polish`. `math-lean` needs `math-audit` and `math-fix`.
+   `audit-paper` optionally reads `text-humanizer`. Documented in
    INSTALLATION.md.
 4. **External skill dependency.** `paper-to-pptx` requires Anthropic's `pptx` skill (`PPTX_SKILL_DIR`), which is not
    part of this repository.
@@ -83,7 +88,8 @@ or folder is empty, and every resource that a `SKILL.md` names exists.
    to web search.
 6. **Windows-only step.** `paper-to-pptx` exports PDF through PowerPoint (`export_pdf.ps1`). It needs adaptation on
    macOS and Linux.
-7. **Claude-only substitutions.** `$ARGUMENTS` in asd-ste100, idea-to-paper, and paper-format-converter.
+7. **Claude-only substitutions.** `$ARGUMENTS` in asd-ste100, idea-to-paper, journal-cover-letter, math-audit, math-fix, math-lean, and
+   paper-format-converter.
 8. **User-supplied standard.** `asd-ste100` reads the ASD-STE100 specification from a copy the user supplies (a
    path in the skill folder, `ASD_STE100_PDF`, or `--pdf`). See [skills/asd-ste100/REFERENCES.md](../skills/asd-ste100/REFERENCES.md).
 9. **Style defaults (fixed).** Several skills applied one author's punctuation rules (no em dashes, no semicolons)
@@ -101,6 +107,7 @@ Per-agent status is in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md).
 | Request | Skills | Status |
 |---|---|---|
 | "audit my paper" | audit-paper, research-auditor | Fixed. `audit-paper` covers the writing, `research-auditor` the research substance (claims, gap, prior work, journal fit). Each description names the other as the alternative, and neither lists the bare phrase as its own trigger |
+| "check my paper's math", "fix the audit issues" | math-audit, math-fix, audit-paper, repair-paper | Separated. The math skills are manual only and work in `audit/`. `audit-paper` and `repair-paper` cover the writing and use `audit.md` |
 | Rebuttal or reviewer response letter | peer-review, response-to-reviewer | Open. peer-review's description includes "help preparing a rebuttal or reviewer response letter" |
 | Reviewer-driven revision | manuscript-revision, response-to-reviewer | Separated. `manuscript-revision` edits the paper and calls `response-to-reviewer` for the letter. `response-to-reviewer` never edits the manuscript |
 | Research gap analysis, gap matrix | finding-gap, literature-review | Open. Both build gap matrices |
@@ -144,7 +151,7 @@ None of these changes alters what a skill does, except where the Reason column s
 ## 8. Recommendations
 
 1. Disambiguate the remaining trigger overlaps in Section 5.
-2. Decide whether to drop the Claude Code fields from the three affected skills for strict `skills-ref` compliance,
+2. Decide whether to drop the Claude Code fields from the seven affected skills for strict `skills-ref` compliance,
    accepting that the manual-only skills would then trigger automatically in Claude Code.
 3. Run each skill once end to end in Codex, Antigravity, and Cursor, and record the results in
    PLATFORM_COMPATIBILITY.md.

@@ -11,7 +11,7 @@
     {
       "name": "academic-agent-skills",
       "source": "./",
-      "description": "Agent skills for academic research and scientific publishing: literature review, research gaps, manuscript drafting and polishing, peer review, reviewer responses, reference verification, writing and integrity audits, figures, slides, and venue conversion.",
+      "description": "Agent skills for academic research and scientific publishing: literature review, research gaps, manuscript drafting and polishing, peer review, reviewer responses, reference verification, writing, math, and integrity audits, figures, slides, and venue conversion.",
       "category": "research",
       "tags": ["academic", "research", "writing", "peer-review", "latex"]
     }

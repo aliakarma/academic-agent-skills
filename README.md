@@ -8,10 +8,10 @@
     <img src="https://img.shields.io/github/actions/workflow/status/aliakarma/academic-agent-skills/validate.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Validate%20CI" alt="Validate CI Status" />
   </a>
   <a href="CHANGELOG.md">
-    <img src="https://img.shields.io/badge/Version-1.1.0-22D3EE?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="Version 1.1.0" />
+    <img src="https://img.shields.io/badge/Version-1.2.0-22D3EE?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="Version 1.2.0" />
   </a>
   <a href="docs/SKILLS_CATALOG.md">
-    <img src="https://img.shields.io/badge/Skills-25%20across%208%20categories-10B981?style=for-the-badge&logo=bookstack&logoColor=white" alt="25 Skills across 8 categories" />
+    <img src="https://img.shields.io/badge/Skills-28%20across%208%20categories-10B981?style=for-the-badge&logo=bookstack&logoColor=white" alt="28 Skills across 8 categories" />
   </a>
   <a href="https://agentskills.io/specification">
     <img src="https://img.shields.io/badge/Format-Agent%20Skills-38BDF8?style=for-the-badge&logo=markdown&logoColor=white" alt="Agent Skills Format" />
@@ -76,7 +76,7 @@
 
 AI coding assistants such as **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** can read and edit local files directly inside a research workspace. A **skill** is a self-contained folder containing a `SKILL.md` instruction specification—plus optional helper `scripts/`, `references/`, and `templates/`—that loads on demand when your request matches a task.
 
-This repository provides **25 skills** organized across **8 categories** for researchers, students, and research engineers working in LaTeX or Word. Following the open [Agent Skills specification](https://agentskills.io/specification), every skill runs from a single canonical source in [`skills/`](skills/).
+This repository provides **28 skills** organized across **8 categories** for researchers, students, and research engineers working in LaTeX or Word. Following the open [Agent Skills specification](https://agentskills.io/specification), every skill runs from a single canonical source in [`skills/`](skills/).
 
 | | Core Guarantee | What It Enforces in Practice |
 |---|---|---|
@@ -175,10 +175,10 @@ Step 8 is the only stage where you work briefly outside the assistant. [`nanoban
 <a id="other-skills"></a>
 ## 🧰 Standalone & Specialized Skills (Outside the Cycle)
 
-Seven skills sit outside the linear 14-step paper cycle and can be invoked independently whenever needed:
+Ten skills sit outside the linear 14-step paper cycle and can be invoked independently whenever needed:
 
 <p align="center">
-  <img src="docs/images/other-purpose-skills.png" alt="The seven other-purpose skills" width="800" />
+  <img src="docs/images/other-purpose-skills.png" alt="The ten other-purpose skills" width="800" />
 </p>
 
 | Skill | When to Use It | Invocation & Notes |
@@ -188,7 +188,10 @@ Seven skills sit outside the linear 14-step paper cycle and can be invoked indep
 | [`highlighted-pdf-from-reviews`](skills/highlighted-pdf-from-reviews/SKILL.md) | Produce a highlighted revised PDF tagged by reviewer-comment ID once edits and the response letter are complete | ![Auto](https://img.shields.io/badge/Auto%20%2F%20Slash-10B981?style=flat-square) Requires `latexmk` & Poppler |
 | [`paper-to-pptx`](skills/paper-to-pptx/SKILL.md) | Turn a LaTeX paper or report into a 15-slide editable PowerPoint talk deck with rendered equations and a number-fidelity check | ![Adapt](https://img.shields.io/badge/Adapt-F59E0B?style=flat-square) Needs external `pptx` skill |
 | [`paper-format-converter`](skills/paper-format-converter/SKILL.md) | Convert a manuscript to another journal's or conference's current official template and formatting rules | ![Manual](https://img.shields.io/badge/Manual%20Only-6366F1?style=flat-square) `disable-model-invocation` |
-| [`readme-improvement`](skills/readme-improvement/SKILL.md) | Refactor a repository `README.md` to publication quality without altering technical meaning | ![Auto](https://img.shields.io/badge/Auto%20%2F%20Slash-10B981?style=flat-square) |
+| [`readme-improvement`](skills/readme-improvement/SKILL.md) | Refactor a repository `README.md` to publication quality without altering technical meaning, with matching animated visuals in `docs/assets/` | ![Auto](https://img.shields.io/badge/Auto%20%2F%20Slash-10B981?style=flat-square) |
+| [`math-audit`](skills/math-audit/SKILL.md) | Check every theorem, equation, reported number, code mapping, and citation in a paper, with one evidence-backed verdict each, without editing the paper | ![Manual](https://img.shields.io/badge/Manual%20Only-6366F1?style=flat-square) Writes only to `audit/` |
+| [`math-fix`](skills/math-fix/SKILL.md) | Fix the issues `math-audit` recorded and every claim that depends on them | ![Manual](https://img.shields.io/badge/Manual%20Only-6366F1?style=flat-square) Commits to a new `math-fix/<date>` branch, never pushes |
+| [`math-lean`](skills/math-lean/SKILL.md) | Prove the main or doubtful theorems of an audited paper in Lean 4 with Mathlib | ![Manual + Adapt](https://img.shields.io/badge/Manual%20%2B%20Adapt-F59E0B?style=flat-square) Needs Lean 4 |
 | [`asd-ste100`](skills/asd-ste100/SKILL.md) | Build an interactive offline HTML explainer of a paper or codebase in ASD-STE100 Issue 9 Simplified Technical English | ![Manual + Adapt](https://img.shields.io/badge/Manual%20%2B%20Adapt-F59E0B?style=flat-square) Needs user's ASD PDF |
 
 <img src="docs/assets/divider.svg" alt="" width="100%" />
@@ -230,7 +233,7 @@ Preview available skills without installing, then install globally or per projec
 # 1. Inspect available skills in this repository
 npx skills add aliakarma/academic-agent-skills --list
 
-# 2. Install all 25 skills globally for Claude Code
+# 2. Install all 28 skills globally for Claude Code
 npx skills add aliakarma/academic-agent-skills --skill '*' --agent claude-code --global --yes
 
 # 3. Or install selected skills for Codex
@@ -263,7 +266,7 @@ git clone https://github.com/aliakarma/academic-agent-skills.git
 claude --plugin-dir ./academic-agent-skills
 ```
 
-Plugin skills are namespaced as `/academic-agent-skills:<skill-name>` (e.g., `/academic-agent-skills:reference-verify`). Manual-only skills (`asd-ste100`, `paper-format-converter`) are invoked explicitly via their slash command.
+Plugin skills are namespaced as `/academic-agent-skills:<skill-name>` (e.g., `/academic-agent-skills:reference-verify`). Manual-only skills (`asd-ste100`, `math-audit`, `math-fix`, `math-lean`, `paper-format-converter`) are invoked explicitly via their slash command.
 
 </details>
 
@@ -291,7 +294,7 @@ Copy-Item -Recurse academic-agent-skills\skills\reference-verify "$env:USERPROFI
 <a id="sibling-dependencies"></a>
 ### Runtime & Sibling Skill Dependencies
 
-Several workflow skills invoke helper scripts from sibling skills via `${CLAUDE_SKILL_DIR}/../<skill>/`. If you install selectively rather than all **25 skills**, install these co-dependencies together:
+Several workflow skills invoke helper scripts from sibling skills via `${CLAUDE_SKILL_DIR}/../<skill>/`. If you install selectively rather than all **28 skills**, install these co-dependencies together:
 
 | Skill | Required Sibling / External Dependencies |
 |---|---|
@@ -299,6 +302,8 @@ Several workflow skills invoke helper scripts from sibling skills via `${CLAUDE_
 | `repair-paper` | `universal-manuscript-polish` (plus `audit.md` from `audit-paper`) |
 | `manuscript-revision` | `response-to-reviewer`, `reference-verify`, `universal-manuscript-polish`, `text-humanizer` |
 | `journal-cover-letter` | `text-humanizer` |
+| `math-fix` | `math-audit`, `universal-manuscript-polish` |
+| `math-lean` | `math-audit`, `math-fix` |
 | `audit-paper` | `text-humanizer` *(optional, for pattern IDs)* |
 | `paper-to-pptx` | External Anthropic `pptx` skill (`PPTX_SKILL_DIR`, not included in this repository) |
 
@@ -347,6 +352,7 @@ Here is my paper idea: <title + abstract>. Find the research gap in this domain.
 | *"Rebuild this figure as TikZ with selectable text."* | `figure-rebuild` | Vector TikZ figure (`figures/<name>.tex`/`.pdf`) + editable 1-slide PowerPoint twin |
 | *"Draft the response to reviewers."* (with review file + revised `.tex`) | `response-to-reviewer` | Point-by-point response letter with script-checked page, line, and number citations |
 | *"Write a cover letter for submitting `main.tex` to IEEE Access."* | `journal-cover-letter` | Policy-checked 1-page `cover_letter.tex` and `cover_letter.pdf` |
+| `/math-audit main.tex` | `math-audit` | `audit/ledger.csv` and `audit/REPORT.md` with one verdict per item, runnable checks, and the next step (`/math-fix` or `/math-lean`) |
 | `/paper-format-converter IEEE Transactions on Smart Grid` | `paper-format-converter` | `[Venue] Format/` folder with official template, converted manuscript, and conversion report |
 
 ### Standalone BibTeX Verification (No Assistant Required)
@@ -365,10 +371,10 @@ python skills/reference-verify/scripts/verify_bib.py references.bib
 <a id="catalog"></a>
 ## 📚 Full Skills Catalog
 
-This collection contains **25 skills** across 8 categories. See [docs/SKILLS_CATALOG.md](docs/SKILLS_CATALOG.md) for category-grouped tables and invocation modes (`Automatic or by name` vs. `Manual only`).
+This collection contains **28 skills** across 8 categories. See [docs/SKILLS_CATALOG.md](docs/SKILLS_CATALOG.md) for category-grouped tables and invocation modes (`Automatic or by name` vs. `Manual only`).
 
 <details>
-<summary><b>📋 Show all 25 skills</b></summary>
+<summary><b>📋 Show all 28 skills</b></summary>
 
 <!-- catalog:start -->
 | Skill | Description | Category |
@@ -388,6 +394,9 @@ This collection contains **25 skills** across 8 categories. See [docs/SKILLS_CAT
 | [`manuscript-revision`](skills/manuscript-revision/SKILL.md) | Revises a manuscript against every editor and reviewer comment, runs the experiments reviewers request, and writes a matching response letter, with a script that keeps the run going until each comment is addressed or its blocker is stated. | Peer Review and Revision |
 | [`peer-review`](skills/peer-review/SKILL.md) | Simulates a three-reviewer Q1 journal peer review with an area-chair meta-review, for whole manuscripts or single sections. | Peer Review and Revision |
 | [`response-to-reviewer`](skills/response-to-reviewer/SKILL.md) | Drafts, updates, or verifies a point-by-point response-to-reviewers letter, with scripts that check completeness, page and line references, and numbers. | Peer Review and Revision |
+| [`math-audit`](skills/math-audit/SKILL.md) | Gives every theorem, equation, reported number, factual claim, and citation in a paper one evidence-backed verdict in audit/ledger.csv and audit/REPORT.md, checked by a bundled script. Never edits the paper. Manual only. | Research Quality Assurance |
+| [`math-fix`](skills/math-fix/SKILL.md) | Fixes the issues that math-audit recorded, one commit per issue on its own branch, and corrects every claim that depends on them. Manual only. | Research Quality Assurance |
+| [`math-lean`](skills/math-lean/SKILL.md) | Verifies in Lean 4 with Mathlib the theorems of an audited paper that need it, after a pilot you approve, and checks the verdicts against the actual Lean output by script. Manual only. | Research Quality Assurance |
 | [`reference-verify`](skills/reference-verify/SKILL.md) | Checks one reference against publisher, DOI, Crossref, arXiv, or issuing-body sources and returns a corrected, paste-ready BibTeX entry. Triages a whole .bib file by script first, with a Colab notebook front end. | Research Quality Assurance |
 | [`repo-forensic-audit`](skills/repo-forensic-audit/SKILL.md) | Forensic audit of a research code repository for reproducibility, hard-coded metrics, disconnected evaluation pipelines, and other fabrication fingerprints. | Research Quality Assurance |
 | [`research-auditor`](skills/research-auditor/SKILL.md) | Independent pre-submission diagnosis of a research project: its real claims, the research gap checked against the literature, closest prior work, journal fit, and acceptance blockers. | Research Quality Assurance |
@@ -397,7 +406,7 @@ This collection contains **25 skills** across 8 categories. See [docs/SKILLS_CAT
 | [`paper-to-pptx`](skills/paper-to-pptx/SKILL.md) | Turns a LaTeX paper into an editable 15-slide PowerPoint talk deck that stays faithful to the paper, with rendered equations and a number-fidelity check. | Figures, Slides and Explainers |
 | [`paper-to-project-report`](skills/paper-to-project-report/SKILL.md) | Converts a paper into an implementation-oriented PROJECT_REPORT.md (engineering spec, reproducibility audit, roadmap phases), checked by a bundled script. | Research Engineering and Repositories |
 | [`project-report-to-github`](skills/project-report-to-github/SKILL.md) | Builds a runnable, tested, GitHub-ready research code repository from a PROJECT_REPORT.md and the paper's .tex, checked by a bundled script. | Research Engineering and Repositories |
-| [`readme-improvement`](skills/readme-improvement/SKILL.md) | Refactors a repository README.md to publication quality without changing the project's technical meaning. | Research Engineering and Repositories |
+| [`readme-improvement`](skills/readme-improvement/SKILL.md) | Refactors a repository README.md to publication quality without changing the project's technical meaning, and builds matching animated banners, dividers, and workflow visuals in docs/assets/. | Research Engineering and Repositories |
 <!-- catalog:end -->
 
 </details>
@@ -413,6 +422,7 @@ Certain skills rely on copyrighted standards, external skills, or external gener
 |---|---|---|
 | `asd-ste100` | Your own authorized copy of the **ASD-STE100 Issue 9** specification PDF | Not distributed due to copyright. Download from the official ASD website and supply via `ASD_STE100_PDF`, `--pdf`, or `skills/asd-ste100/references/` (see [skills/asd-ste100/REFERENCES.md](skills/asd-ste100/REFERENCES.md)). |
 | `paper-to-pptx` | Anthropic's external `pptx` skill | Set `PPTX_SKILL_DIR` to your installed `pptx` skill folder. |
+| `math-lean` | **Lean 4** with **Mathlib** (several gigabytes) | The skill asks before it installs anything. |
 | `nanobanana-prompt-generator` | Access to **Google Flow** or **Google Gemini** | You generate the reference images outside the assistant before running `figure-rebuild`. |
 
 <img src="docs/assets/divider.svg" alt="" width="100%" />
@@ -424,7 +434,7 @@ The repository root doubles as a Claude Code plugin/marketplace root and a Verce
 
 ```text
 academic-agent-skills/
-├── skills/           Canonical source of all 25 skills (SKILL.md + scripts/, references/, templates/)
+├── skills/           Canonical source of all 28 skills (SKILL.md + scripts/, references/, templates/)
 ├── docs/             Installation, compatibility matrix, catalog, architecture, privacy audit, and visuals
 │   ├── assets/       Animated SVG banners, dividers, and pipeline GIF
 │   └── images/       Workflow and skill overview diagrams
@@ -440,7 +450,7 @@ academic-agent-skills/
 <a id="development"></a>
 ## 🧪 Development, Validation & Testing
 
-Every push and pull request runs two automated CI jobs defined in [`.github/workflows/validate.yml`](.github/workflows/validate.yml): Python validation + tests (Python 3.12) and Vercel Skills CLI discovery (Node 22).
+Every push and pull request runs two automated CI jobs defined in [`.github/workflows/validate.yml`](.github/workflows/validate.yml): Python validation + tests (Python 3.10 and 3.12) and Vercel Skills CLI discovery (Node 22).
 
 To run the full validation suite locally:
 
@@ -462,7 +472,7 @@ npx skills add . --list
 |---|---|---|
 | `validate_skills.py` | Agent Skills frontmatter rules, `${CLAUDE_SKILL_DIR}` portability, relative links, privacy rules (personal paths, emails, undeclared binaries) | [scripts/validate_skills.py](scripts/validate_skills.py) |
 | `generate_catalog.py --check` | Ensures `skills/`, `docs/SKILLS_CATALOG.md`, and the `README.md` catalog table stay synchronized | [scripts/generate_catalog.py](scripts/generate_catalog.py) |
-| `pytest tests` | Validates structure, cross-skill routing links, `verify_bib.py` rules, `find_tikz.py`, `check_audit.py`, and release-file exclusions | [tests/](tests/) |
+| `pytest tests` | Validates structure, cross-skill routing links, `verify_bib.py` rules, `find_tikz.py`, `check_audit.py`, the math skills' checkers, and release-file exclusions | [tests/](tests/) |
 
 <img src="docs/assets/divider.svg" alt="" width="100%" />
 
@@ -497,7 +507,7 @@ npx skills add . --list
 ## 🤝 Contributing, Security, License & Acknowledgments
 
 - **Contributing:** New skills, bug fixes, and agent compatibility reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/PUBLIC_RELEASE_PRIVACY_AUDIT.md](docs/PUBLIC_RELEASE_PRIVACY_AUDIT.md) before opening a pull request.
-- **Security & Privacy:** Skills execute with the permissions of the host assistant. Inspect `SKILL.md` and bundled scripts before installing—especially skills that access public bibliographic/journal APIs (`finding-gap`, `literature-review`, `reference-verify`, `research-auditor`, `paper-format-converter`). Report vulnerabilities privately via GitHub Security Advisories as described in [SECURITY.md](SECURITY.md).
+- **Security & Privacy:** Skills execute with the permissions of the host assistant. Inspect `SKILL.md` and bundled scripts before installing—especially skills that use the network (`finding-gap`, `literature-review`, `reference-verify`, `research-auditor`, `math-audit`, `math-lean`, `paper-format-converter`). Report vulnerabilities privately via GitHub Security Advisories as described in [SECURITY.md](SECURITY.md).
 - **License:** Released under the [MIT License](LICENSE) (since v1.1.0; v1.0.0 releases remain under CC BY 4.0). Third-party materials retain their respective licenses, and the ASD-STE100 specification is not included. See [docs/LICENSE_AND_ATTRIBUTION.md](docs/LICENSE_AND_ATTRIBUTION.md) for scope and attribution guidance.
 - **Citation:** If these skills support your research, please cite the repository. GitHub's **"Cite this repository"** button (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX; the BibTeX entry is:
 
@@ -505,7 +515,7 @@ npx skills add . --list
   @software{akarma_academic_agent_skills,
     author  = {Akarma, Ali},
     title   = {Academic Agent Skills},
-    version = {1.1.0},
+    version = {1.2.0},
     year    = {2026},
     license = {MIT},
     url     = {https://github.com/aliakarma/academic-agent-skills}
@@ -515,5 +525,5 @@ npx skills add . --list
 
 <div align="center">
   <br />
-  <img src="docs/assets/footer-banner.svg" alt="Academic Agent Skills — 25 research skills under the MIT License" width="100%" />
+  <img src="docs/assets/footer-banner.svg" alt="Academic Agent Skills — 28 research skills under the MIT License" width="100%" />
 </div>

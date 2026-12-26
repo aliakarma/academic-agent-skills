@@ -15,6 +15,7 @@ copy of exactly the files this repository publishes, not the GitHub repository i
 | Claude Code | The native plugin |
 | Python 3.10 or later | Most skills run bundled Python scripts |
 | A LaTeX distribution with `latexmk` and Poppler (`pdftoppm`, `pdftotext`) | Manuscript, figure, and highlighted-PDF skills |
+| Lean 4 with Mathlib (several gigabytes) | Only `math-lean`, which asks before it installs anything |
 | `PyMuPDF`, `Pillow`, `python-pptx`, `pptxgenjs` | Only the skills listed in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md#runtime-dependencies) |
 
 ## Method 1: Vercel Skills CLI (multi-agent)
@@ -106,7 +107,8 @@ Inside a Claude Code session the same steps are `/plugin marketplace add aliakar
 repository through `.claude/settings.json`, or `--scope local` for yourself in one project.
 
 Plugin skills are namespaced: `/academic-agent-skills:reference-verify`. Claude also loads them automatically when a
-request matches, except the manual-only skills (`asd-ste100`, `paper-format-converter`).
+request matches, except the manual-only skills (`asd-ste100`, `math-audit`, `math-fix`, `math-lean`,
+`paper-format-converter`).
 
 ```bash
 claude plugin list                                                 # installed plugins and status
@@ -119,8 +121,8 @@ claude plugin marketplace remove academic-agent-skills             # also uninst
 ```
 
 Try the plugin without installing it *(tested)*: clone the repository and start Claude Code with
-`claude --plugin-dir ./academic-agent-skills`. The session changes no settings. In the test, the 20 skills that
-Claude may load on its own were listed as `academic-agent-skills:<name>`. The two manual-only skills
+`claude --plugin-dir ./academic-agent-skills`. The session changes no settings. In the test (release 1.0.0), the 20 skills that
+Claude may load on its own were listed as `academic-agent-skills:<name>`. The two manual-only skills of that release
 (`asd-ste100`, `paper-format-converter`) are hidden from that list by design and run from their slash commands.
 
 The plugin's `version` is pinned in `plugin.json`, so users receive a new release only after the version number
@@ -147,6 +149,8 @@ Some skills call files in a sibling skill through `${CLAUDE_SKILL_DIR}/../<skill
 | `idea-to-paper` | `literature-review`, `universal-manuscript-polish` |
 | `repair-paper` | `universal-manuscript-polish` (and an `audit.md` from `audit-paper`) |
 | `manuscript-revision` | `response-to-reviewer`, `reference-verify`, `universal-manuscript-polish`, `text-humanizer` |
+| `math-fix` | `math-audit`, `universal-manuscript-polish` (and the `audit/` folder that `math-audit` writes) |
+| `math-lean` | `math-audit`, `math-fix` |
 | `audit-paper` | `text-humanizer` (optional, for pattern IDs) |
 | `journal-cover-letter` | `text-humanizer` |
 | `paper-to-pptx` | Anthropic's `pptx` skill, which this repository does not include. Set `PPTX_SKILL_DIR` to its folder |

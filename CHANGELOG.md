@@ -6,8 +6,19 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
 ### Added
 
+- `math-audit`: gives every theorem, equation, reported number, factual claim, and citation in a paper one
+  evidence-backed verdict in `audit/ledger.csv` and `audit/REPORT.md`, without editing the paper. A re-audit reopens
+  only what changed and what depends on it. `scripts/check_math_audit.py` checks the ledger against the report.
+- `math-fix`: fixes the issues that `math-audit` recorded, one commit per issue on its own branch, and corrects every
+  claim that depends on them.
+- `math-lean`: verifies in Lean 4 with Mathlib the theorems that need it, after a pilot the user approves.
+  `scripts/check_lean.py` checks each verdict against the actual Lean output and rejects extra axioms.
+- The three math skills are manual only and sit outside the paper cycle, which now has ten other-purpose skills.
+  `tests/test_math_checkers.py` runs the self-tests of both scripts.
 - `CITATION.cff` and a Citation section in the README, so GitHub shows "Cite this repository".
 - CI runs the test job on Python 3.10 as well as 3.12, matching the README's "Python 3.10+" claim.
 - `tests/test_public_release.py` checks that every skill count in the README matches `skills/`, and that the
@@ -15,7 +26,10 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
-- README: removed the hard-coded test-count badge and test counts (the CI badge shows the test status).
+- `readme-improvement` also plans and builds matching visuals in the target repository's `docs/assets/`: an animated SVG
+  hero banner, dividers, and footer, and an animated workflow GIF. It adds rules for colours, badges, anchors,
+  callouts, and tables, and checks links and assets before it finishes.
+- README and hero banner: removed the hard-coded test-count badge and test counts (the CI badge shows the test status).
 - `docs/assets/paper-cycle-pipeline.gif` re-encoded at 10 fps with a 64-colour palette (1.7 MB to 0.9 MB).
 
 ## [1.1.0] - 2026-11-19

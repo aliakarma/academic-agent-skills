@@ -87,6 +87,16 @@ CATALOG = {
                          "Checks one reference against publisher, DOI, Crossref, arXiv, or issuing-body sources and "
                          "returns a corrected, paste-ready BibTeX entry. Triages a whole .bib file by script "
                          "first, with a Colab notebook front end."),
+    "math-audit": ("Research Quality Assurance",
+                   "Gives every theorem, equation, reported number, factual claim, and citation in a paper one "
+                   "evidence-backed verdict in audit/ledger.csv and audit/REPORT.md, checked by a bundled script. Never "
+                   "edits the paper. Manual only."),
+    "math-fix": ("Research Quality Assurance",
+                 "Fixes the issues that math-audit recorded, one commit per issue on its own branch, and corrects every "
+                 "claim that depends on them. Manual only."),
+    "math-lean": ("Research Quality Assurance",
+                  "Verifies in Lean 4 with Mathlib the theorems of an audited paper that need it, after a pilot you "
+                  "approve, and checks the verdicts against the actual Lean output by script. Manual only."),
     "nanobanana-prompt-generator": ("Figures, Slides and Explainers",
                                     "Writes a NanoBanana prompt for every TikZ diagram in a paper, never for results "
                                     "figures, and a step-by-step guide for making reference images in Google Gemini "
@@ -110,7 +120,8 @@ CATALOG = {
                                  "PROJECT_REPORT.md and the paper's .tex, checked by a bundled script."),
     "readme-improvement": ("Research Engineering and Repositories",
                            "Refactors a repository README.md to publication quality without changing the project's "
-                           "technical meaning."),
+                           "technical meaning, and builds matching animated banners, dividers, and workflow visuals "
+                           "in docs/assets/."),
 }
 
 README_START, README_END = "<!-- catalog:start -->", "<!-- catalog:end -->"
