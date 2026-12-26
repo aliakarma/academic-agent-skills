@@ -1,7 +1,7 @@
 # Skills Audit
 
 Audit of the skill collection prepared for release 1.0.0, dated 2026-11-07. It records what was checked, what was
-changed to make the skills portable and publishable, and what is still open. The inventory and the metadata checks were refreshed for release 1.2.0 on 2026-12-26.
+changed to make the skills portable and publishable, and what is still open. The metadata checks were refreshed for release 1.3.0 on 2026-12-26.
 
 Method: a full file inventory, YAML parsing of every `SKILL.md`, a reading of each `SKILL.md` and of the reference
 files relevant to each finding, pattern scans of every public file (paths, secrets, personal data, tool names,
@@ -15,41 +15,9 @@ Depth: every `SKILL.md` frontmatter was parsed and every body was scanned. Long 
 
 ## 1. Inventory
 
-**28 skills** and 165 published files under `skills/`. Generated cache folders (`__pycache__`, `.mypy_cache`,
-`.ruff_cache`) are excluded by `.gitignore`.
-
-| Skill | Purpose | Files | Scripts | SKILL.md lines | Frontmatter beyond name and description |
-|---|---|---|---|---|---|
-| asd-ste100 | Offline HTML explainer in ASD-STE100 Simplified Technical English | 10 | 2 | 176 | argument-hint, disable-model-invocation, user-invocable |
-| audit-paper | Line-by-line forensic writing audit to `audit.md` | 3 | 1 | 81 | none |
-| clean-user-facing-text | Invisible-Unicode audit and prose finalization | 11 | 5 | 203 | none |
-| figure-rebuild | Raster figure to LaTeX/TikZ with selectable text, a PowerPoint twin, and claim audit | 7 | 3 | 332 | none |
-| finding-gap | Evidence-grounded research-gap discovery with a source ledger | 7 | 1 | 142 | none |
-| highlighted-pdf-from-reviews | Highlighted revised manuscript keyed to reviewer-comment IDs | 8 | 2 | 80 | none |
-| idea-to-paper | Full LaTeX paper project from an idea or abstract | 10 | 1 | 150 | argument-hint |
-| journal-cover-letter | One-page journal submission cover letter compiled and checked as LaTeX/PDF | 8 | 1 | 104 | argument-hint |
-| literature-review | Read-only field review, gap validation, and novelty assessment in `literature_review.md` | 20 | 11 | 254 | none |
-| manuscript-revision | Reviewer-driven revision of every comment, with requested experiments and a completion gate | 3 | 1 | 134 | none |
-| math-audit | One evidence-backed verdict per theorem, equation, number, and citation in `audit/` | 2 | 1 | 167 | argument-hint, disable-model-invocation |
-| math-fix | Issues recorded by `math-audit` fixed, with every dependent claim | 1 | 0 | 106 | argument-hint, disable-model-invocation |
-| math-lean | Theorems of an audited paper verified in Lean 4 with Mathlib | 2 | 1 | 182 | argument-hint, disable-model-invocation |
-| nanobanana-prompt-generator | NanoBanana prompts for every non-results TikZ diagram, with a user guide | 2 | 1 | 175 | none |
-| paper-format-converter | Manuscript converted to a venue's official template | 8 | 2 | 147 | argument-hint, disable-model-invocation |
-| paper-to-pptx | Paper-faithful 15-slide PowerPoint deck | 7 | 3 | 100 | none |
-| paper-to-project-report | Paper to engineering spec `PROJECT_REPORT.md` | 5 | 1 | 62 | none |
-| peer-review | Simulated three-reviewer journal review with meta-review | 3 | 0 | 349 | none |
-| project-report-to-github | Tested research repository built from a project report | 4 | 1 | 70 | none |
-| readme-improvement | README.md upgraded without changing technical meaning, with animated visuals | 1 | 0 | 396 | none |
-| reference-verify | One reference verified and returned as corrected BibTeX; a whole `.bib` triaged by script | 5 | 3 | 112 | none |
-| repair-paper | Manuscript revised against an existing `audit.md` | 4 | 2 | 69 | none |
-| repo-forensic-audit | Research-repository integrity and reproducibility audit | 5 | 0 | 221 | none |
-| research-workflow-map | Run order and links between all skills, with request routing | 1 | 0 | 114 | none |
-| research-auditor | Pre-submission diagnosis of claims, gap, prior work, journal fit | 5 | 0 | 150 | none |
-| response-to-reviewer | Point-by-point response letter with checking scripts | 8 | 5 | 99 | none |
-| text-humanizer | Academic and professional prose revision and critique | 12 | 1 | 174 | none |
-| universal-manuscript-polish | Staged, verified manuscript polishing | 3 | 2 | 462 | none |
-
-"Scripts" counts `.py`, `.js`, `.ps1`, and `.sh` files in a skill's `scripts/` folder.
+The [skills catalog](SKILLS_CATALOG.md) lists every skill, its purpose, and its requirements. It is generated from
+`skills/`, so it is always current. Generated cache folders (`__pycache__`, `.mypy_cache`, `.ruff_cache`) are excluded by
+`.gitignore`.
 
 ## 2. Original structure
 
@@ -97,8 +65,7 @@ or folder is empty, and every resource that a `SKILL.md` names exists.
    to the STANDARD punctuation policy. The `paper-to-project-report` and `project-report-to-github` checkers run the
    punctuation check only with `--style`. `idea-to-paper`'s checker still reports em dashes and semicolons in
    generated papers (E14, E15) as its own house style.
-10. **Line endings.** One `SKILL.md` file uses CRLF (clean-user-facing-text). Both loaders accept
-    it. Kept as found.
+10. **Line endings (fixed).** `.gitattributes` stores every text file with LF.
 
 Per-agent status is in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md).
 
@@ -135,6 +102,11 @@ None of these changes alters what a skill does, except where the Reason column s
 | highlighted-pdf-from-reviews/examples | The worked example from a real manuscript was replaced by `example_build.py` and a synthetic `examples/demo/` project | Privacy (see [PUBLIC_RELEASE_PRIVACY_AUDIT.md](PUBLIC_RELEASE_PRIVACY_AUDIT.md)) |
 | paper-to-project-report/evals, project-report-to-github/evals | Private project names → Evaluation Case A to D | Privacy |
 | clean-user-facing-text/scripts/common.py | Docstring names its own skill | Stale reference |
+| repo-forensic-audit, finding-gap | Output paths under `/mnt/user-data/` → the user's working folder | Those folders exist in one hosted environment only |
+| figure-rebuild, highlighted-pdf-from-reviews, finding-gap, text-humanizer, response-to-reviewer, universal-manuscript-polish | `python scripts/...` → `python "${CLAUDE_SKILL_DIR}/scripts/..."`, plus the "Paths" note | The short form works only from the skill's own folder |
+| universal-manuscript-polish | Standards S1 to S21 and the report templates moved, unchanged, to `references/` | Less text loaded on every run |
+| clean-user-facing-text | Detector and watermark guidance removed. The scorer is described as a wording check | The skill is for clean, readable text, not for hiding AI use |
+| all SKILL.md files | `compatibility` field added | Users see what a skill needs. The catalog is generated from it |
 
 ## 7. Security, privacy, and licensing
 
@@ -152,5 +124,5 @@ None of these changes alters what a skill does, except where the Reason column s
 
 1. Decide whether to drop the Claude Code fields from the seven affected skills for strict `skills-ref` compliance,
    accepting that the manual-only skills would then trigger automatically in Claude Code.
-2. Run each skill once end to end in Codex, Antigravity, and Cursor, and record the results in
-   PLATFORM_COMPATIBILITY.md.
+2. Run each skill once end to end in every supported assistant, and record the results in PLATFORM_COMPATIBILITY.md.
+   Only `math-audit` has been run so far, in Claude Code.

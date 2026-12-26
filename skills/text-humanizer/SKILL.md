@@ -1,9 +1,12 @@
 ---
 name: text-humanizer
 description: Use when drafting, revising, editing, copyediting, proofreading, restructuring, or critiquing academic or professional prose (papers, abstracts, introductions, literature reviews, theses, proposals, reports, documentation, emails), when text reads as vague, generic, wordy, inflated, repetitive, over-hedged, overclaiming, or AI-sounding, when asked to make writing more natural, human, clear, specific, or author-driven, or when interpreting AI-detection or similarity results (Turnitin, iThenticate, GPTZero, AI percentages, false positives). Not for hidden-Unicode cleanup of finished text (clean-user-facing-text), evading detectors, stripping watermarks or provenance, or code-only edits.
+compatibility: "Needs Python only for the before-and-after check."
 ---
 
 # Text Humanizer
+
+> **Paths.** `${CLAUDE_SKILL_DIR}` is the folder that holds this SKILL.md. Claude Code fills it in. In other agents, replace it with that folder's path.
 
 ## Overview
 
@@ -57,7 +60,7 @@ Apply the methods in `references/revision-methods.md` (sentence methods D1 to D1
 
 ### Step 5. Preserve factual and technical integrity
 
-Compare the revision against the Step 2 invariants. When you have the original and revised text, run `python scripts/fidelity_check.py original.txt revised.txt` from this skill's directory. It must pass. Every listed change in negation, hedge, causal, or strength words must be a deliberate, reported correction. When a fix needs missing data, a citation, or the author's judgment, write a query instead of guessing.
+Compare the revision against the Step 2 invariants. When you have the original and revised text, run `python "${CLAUDE_SKILL_DIR}/scripts/fidelity_check.py" original.txt revised.txt`. It must pass. Every listed change in negation, hedge, causal, or strength words must be a deliberate, reported correction. When a fix needs missing data, a citation, or the author's judgment, write a query instead of guessing.
 
 ### Step 6. Review the revised version
 

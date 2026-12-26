@@ -1,6 +1,7 @@
 ---
 name: peer-review
 description: Simulate a rigorous multi-reviewer Q1 journal peer review with three independent expert reviewers and an area chair meta-reviewer. Use this skill whenever the user wants a peer review of a research manuscript, pre-submission feedback on a paper, evaluation of a draft for journal or conference submission, assessment of manuscript quality or submission readiness, or any kind of academic peer review simulation. Also trigger when the user says "review my paper", "peer review", "manuscript feedback", "submission readiness", "paper critique", "journal review", "check my paper before submission", "what would reviewers say", "simulate review", or shares a .tex/.bib file and asks for review feedback. Trigger even for partial reviews like "review just the methods section" or "check my experimental setup". Do NOT trigger for writing a response letter or rebuttal (response-to-reviewer), revising the paper for real reviews (manuscript-revision), or code and repository reviews.
+compatibility: "No extra tools needed."
 ---
 
 # Elite Multi-Reviewer Peer Review System

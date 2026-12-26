@@ -3,6 +3,7 @@ name: math-lean
 description: Verifies the theorems of an audited paper that need it in Lean 4 with Mathlib, and fixes the errors that Lean confirms. Use after math-audit, when the user wants a formal, machine-checked proof. Manual only. Run /math-lean [which theorems].
 argument-hint: "[extra instructions, e.g. which theorems, or approval of the pilot]"
 disable-model-invocation: true
+compatibility: "Needs Python, Lean 4 with Mathlib (several gigabytes), and the math-audit and math-fix skills."
 ---
 
 # Math Lean

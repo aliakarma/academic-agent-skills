@@ -1,9 +1,12 @@
 ---
 name: figure-rebuild
 description: Convert an AI-generated or raster research figure (image-model JPEG/PNG, screenshot, or legacy diagram) into a publication-quality LaTeX/TikZ figure with selectable vector text, while preserving the original pictograms, matching a reference visual style, and auditing every claim the figure makes against the project's measured results. Use whenever the user wants a figure redrawn for a paper, wants figure text to be selectable or searchable, wants a figure title removed and turned into a caption, wants an image-model figure made submission-ready, wants two figures restyled to match a reference image or each other, wants an editable PowerPoint (.pptx) version of a paper figure, or wants figures checked for claims the work does not support. Trigger on "rebuild my figure", "convert this figure to TikZ", "make the figure text selectable", "vectorise this diagram", "make a pptx of the figure", or image files supplied with a LaTeX manuscript. Not for plotting CSV data, prose editing, or image editing with no paper.
+compatibility: "Needs Python with PyMuPDF and Pillow, and LaTeX. The PowerPoint copy also needs Node.js with pptxgenjs, and PowerPoint (Windows) or LibreOffice to view it."
 ---
 
 # Rebuild a raster figure as a publication-quality TikZ figure
+
+> **Paths.** `${CLAUDE_SKILL_DIR}` is the folder that holds this SKILL.md. Claude Code fills it in. In other agents, replace it with that folder's path. `scripts/`, `references/`, and `assets/` below are in that folder.
 
 Image models produce handsome research diagrams with three defects that make
 them unusable in a journal: the text is rasterised, so it is not selectable,
@@ -265,7 +268,7 @@ copy of the original render.
    If `require('pptxgenjs')` fails, run it with `NODE_PATH="$(npm root -g)"` or install with `npm i pptxgenjs`.
 4. If the `pptx` skill is installed, validate with its
    `scripts/office/validate.py figures/<name>.pptx`.
-5. Render with `python scripts/render_pptx.py figures/<name>.pptx <scratch>/slide.png`
+5. Render with `python "${CLAUDE_SKILL_DIR}/scripts/render_pptx.py" figures/<name>.pptx <scratch>/slide.png`
    and **view it**. Check four things:
    - text overflowing or wrapping inside boxes (Calibri is wider than the TeX body font);
    - white knockouts wider than their label;

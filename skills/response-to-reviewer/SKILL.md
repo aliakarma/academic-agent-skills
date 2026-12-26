@@ -1,6 +1,7 @@
 ---
 name: response-to-reviewer
 description: Use when creating, drafting, updating, restructuring, or verifying a Response to Reviewers document, rebuttal letter, point-by-point reply, or author response for a revised manuscript or journal/conference resubmission, especially when reviewer comments and revised manuscript or supplementary files (.tex, .pdf, .docx) are provided. Also use when a manuscript changed after the response letter was written and its page or line references may be stale. Not for a simulated review (peer-review) or for revising the manuscript itself (manuscript-revision).
+compatibility: "Needs Python, LaTeX, and PyMuPDF or Poppler."
 ---
 
 # Response to Reviewer
@@ -27,8 +28,8 @@ Every response is a claim about the revised files. Nothing enters the letter unl
 
 ### 2. Read the whole revised manuscript with real positions
 ```
-python scripts/build_line_index.py main.pdf --out <scratch>/main_idx.txt
-python scripts/aux_labels.py main.aux            # section/eq/fig/table numbers and pages
+python "${CLAUDE_SKILL_DIR}/scripts/build_line_index.py" main.pdf --out <scratch>/main_idx.txt
+python "${CLAUDE_SKILL_DIR}/scripts/aux_labels.py" main.aux            # section/eq/fig/table numbers and pages
 ```
 Read the full index. Text extraction drops Greek letters and scrambles table columns, so take table values and equations from the `.tex` source. If the PDF has no line numbers, cite section, paragraph, table and figure instead of lines.
 
@@ -53,9 +54,9 @@ Cite whole paragraph ranges starting at the paragraph's first line. Use `pp.` wh
 
 ### 6. Verify (every item must pass before the letter is called final)
 ```
-python scripts/check_completeness.py <scratch>/inventory.tsv letter.tex   # 0 structural problems
-python scripts/check_locations.py <scratch>/main_idx.txt letter.tex      # 0 problems
-python scripts/check_numbers.py letter.tex main.tex <scratch>/main_idx.txt [supp/results files]
+python "${CLAUDE_SKILL_DIR}/scripts/check_completeness.py" <scratch>/inventory.tsv letter.tex   # 0 structural problems
+python "${CLAUDE_SKILL_DIR}/scripts/check_locations.py" <scratch>/main_idx.txt letter.tex      # 0 problems
+python "${CLAUDE_SKILL_DIR}/scripts/check_numbers.py" letter.tex main.tex <scratch>/main_idx.txt [supp/results files]
 latexmk -pdf -interaction=nonstopmode letter.tex                        # log: 0 errors, overfull, undefined
 grep -n fillin letter.tex                                               # only the two \newcommand lines
 ```

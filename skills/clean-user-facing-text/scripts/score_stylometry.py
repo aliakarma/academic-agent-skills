@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Zero-LLM statistical & stylometric AI-text detector.
+"""Rule-based wording check. It is not an AI detector and does not predict one.
 
-Evaluates text for high-frequency AI cadence markers, sentence-length
-burstiness variance, lexical diversity (MATTR), and structural uniformity.
+Counts stock phrases and measures sentence-length variation and lexical
+diversity (MATTR), to show which passages deserve a second look.
 Stdlib-only, no PyTorch or external model dependencies.
 
 Exit codes:
   0  clean (score < threshold)
-  1  suspicious / AI stylometric signals detected (score >= threshold)
+  1  many stock phrases or very even sentences (score >= threshold)
   2  bad input (missing file, binary data, bad args)
 """
 
@@ -101,7 +101,7 @@ AI_PHRASE_PATTERNS: tuple[tuple[str, str, float], ...] = (
     # Patterns folded in from blader/humanizer (Wikipedia "Signs of AI writing")
     # and conorbronsdon/avoid-ai-writing's replacement table. These are the
     # regex-detectable subset; the full prose category list lives in
-    # skill references/detectors.md. Weights stay moderate: this is a gauge,
+    # skill references/wording-check.md. Weights stay moderate: this is a gauge,
     # not a verdict, so a single hit should not dominate the composite.
     (r"\bstands?\s+as\s+a\s+testament\b", "stands as a testament to", 1.1),
     (
@@ -458,7 +458,7 @@ def score_text_stylometry(text: str, path: str = "<text>") -> StylometryReport:
 
 def print_human_stylometry_report(report: StylometryReport, explain: bool = False) -> None:
     """Print clean human-readable output to stdout."""
-    print(f"=== Stylometric AI-Text Report: {report.path} ===")
+    print(f"=== Wording Check: {report.path} ===")
     print("Gauge only: measures lexical and cadence signals, not authorship.")
     print(f"Status:             {report.status}")
     if report.confidence_level is not None:
@@ -479,7 +479,7 @@ def print_human_stylometry_report(report: StylometryReport, explain: bool = Fals
     )
     print(f"Sentence CV:        {cv_display}")
     print(f"Lexical Diversity:  {report.lexical_diversity:.3f} (MATTR)")
-    print(f"AI Marker Density:  {report.ai_ngram_density:.3f} / 100 words")
+    print(f"Stock Phrases:      {report.ai_ngram_density:.3f} / 100 words")
 
     if report.findings:
         print("\nFindings:")

@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome: new skills, fixes to existing skills, compatibility reports for other agents, and
+Contributions are welcome, and everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md): new skills, fixes to existing skills, compatibility reports for other agents, and
 documentation corrections.
 
 ## Ground rules
@@ -28,7 +28,10 @@ documentation corrections.
    skill as `${CLAUDE_SKILL_DIR}/../<skill>/...` and list the dependency in `docs/INSTALLATION.md`.
 4. Python scripts use the standard library where possible. List any third-party package or system tool in
    `docs/PLATFORM_COMPATIBILITY.md` under Runtime dependencies.
-5. Add a `CATALOG` entry (category and a one-line summary) in `scripts/generate_catalog.py`, then run it.
+5. Add a `compatibility` line to the frontmatter that says in plain words what the skill needs. In
+   `scripts/generate_catalog.py`, add a `CATALOG` entry (category and a one-line summary) and a `GUIDE` entry (what to
+   type, what the user gets, what it changes), then run it. Add the skill to `NEEDS` in
+   `skills/research-workflow-map/scripts/check_setup.py`.
 6. Add a row to the matrix in `docs/PLATFORM_COMPATIBILITY.md`. Use "Verified" only for an agent in which you ran the
    skill end to end.
 7. Note the change under "Unreleased" in `CHANGELOG.md`.

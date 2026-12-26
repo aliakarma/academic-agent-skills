@@ -1,6 +1,7 @@
 ---
 name: nanobanana-prompt-generator
 description: Use when a paper's TikZ diagrams (architecture, framework, pipeline, workflow, flow, system, or concept diagrams in figures/tikz/ or inline in the manuscript) need NanoBanana prompts for Google Gemini or Google Flow, to produce reference images for figure-rebuild, or when one TikZ snippet, diagram image, or description must become a NanoBanana prompt. Trigger on "nanobanana", "nano banana prompts", "prompts for my TikZ figures", "Gemini prompts for my figures", "reference images for figure-rebuild". Never for results figures (plots, charts, curves, or any diagram that shows measured or computed values).
+compatibility: "Needs Python. You create the images yourself in Google Gemini or Google Flow."
 ---
 
 # NanoBanana Prompt Generator

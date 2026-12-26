@@ -5,11 +5,12 @@
 ```text
 academic-agent-skills/          repository root = Claude Code plugin root = marketplace root
 ├── .claude-plugin/
-│   ├── plugin.json             plugin "academic-agent-skills", version 1.2.0
+│   ├── plugin.json             plugin "academic-agent-skills", version 1.3.0
 │   └── marketplace.json        marketplace "academic-agent-skills", one entry with source "./"
-├── skills/<name>/SKILL.md      the only copy of each skill (28), the single source of truth
+├── skills/<name>/SKILL.md      the only copy of each skill, the single source of truth
 ├── scripts/                    repository tooling: validator and catalog generator
 ├── tests/                      pytest suite for the tooling and the release rules
+├── examples/                   a made-up paper and what the skills produced for it
 ├── docs/                       installation, catalog, compatibility, audits, license notes, this file
 ├── .github/                    CI workflow and issue templates
 └── LICENSE                     MIT License text
@@ -32,7 +33,7 @@ The other parts have these roles:
 | Vercel Skills CLI | Installs the skills into Claude Code, Codex, Antigravity, Cursor, and other agents from the GitHub repository. Discovery reads `skills/`, so only the folders there are installable |
 | Claude Code plugin (`plugin.json`) | Names and versions the collection for Claude Code. Its skills are the folders in `skills/` |
 | Claude Code marketplace (`marketplace.json`) | Lets users add the repository as a marketplace and install the plugin from it |
-| Documentation (`README.md`, `docs/`) | The README catalog table and `docs/SKILLS_CATALOG.md` are generated from `skills/` and the `CATALOG` table in `scripts/generate_catalog.py` |
+| Documentation (`README.md`, `docs/`) | The README catalog table and `docs/SKILLS_CATALOG.md` are generated from `skills/` and the `CATALOG` and `GUIDE` tables in `scripts/generate_catalog.py` |
 | Validation scripts (`scripts/`) | `validate_skills.py` checks the skills, manifests, links, and privacy rules. `generate_catalog.py` keeps the catalog in step |
 | Tests (`tests/`) | Check the tooling, the expected public skill set, exclusions, ignored files, and privacy rules |
 | CI (`.github/workflows/validate.yml`) | Runs the validator, the catalog check, the tests, and a Skills CLI discovery count on every push and pull request |
@@ -48,7 +49,7 @@ each other (`idea-to-paper` calls `literature-review` and `universal-manuscript-
 `universal-manuscript-polish`, `math-fix` and `math-lean` call `math-audit`), so category plugins would break those links unless users installed several.
 
 The cost is context: Claude Code lists every auto-invocable skill's description, about 16,000 characters (roughly
-4,000 tokens) for the 23 auto-invocable skills. If that becomes a problem, split the marketplace into category plugins
+4,000 tokens) in total. If that becomes a problem, split the marketplace into category plugins
 with `git-subdir` or relative sources and keep `skills/` as the single source.
 
 ## Portability rules

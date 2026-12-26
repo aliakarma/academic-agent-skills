@@ -1,6 +1,7 @@
 ---
 name: audit-paper
 description: Use when the user wants a line-by-line forensic audit of the writing of a research manuscript (LaTeX .tex, Word .docx, or Markdown) that diagnoses AI-rewrite damage, clarity loss, terminology drift, claim and scope inflation in the wording, math-prose mismatch, and other academic-writing weaknesses, and writes the full diagnosis to audit.md without editing the paper. Trigger on "audit-paper", "audit the writing of my paper", "writing audit", "forensic writing audit", "find AI-rewrite damage", "line-by-line writing audit", "diagnose the writing before I edit". A bare "audit my paper" belongs here only when the request is about the prose. Do NOT trigger for the research substance (real claims, research gap, novelty, prior work, or journal fit, which is research-auditor), simulated peer review (peer-review), code or fabrication audits (repo-forensic-audit), or requests to actually revise or polish the text (universal-manuscript-polish, text-humanizer).
+compatibility: "Needs Python."
 ---
 
 # Audit Paper: Forensic Academic Writing Audit

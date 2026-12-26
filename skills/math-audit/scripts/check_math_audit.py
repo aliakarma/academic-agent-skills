@@ -120,6 +120,10 @@ def check(rows, report, root):
             bad(f"{verdict} with severity '{r['severity']}'")
         if not r["evidence"]:
             bad("no evidence")
+        # A source in the bibliography is VERIFIED only by opening it. Memory is not evidence.
+        if verdict == "VERIFIED" and place and place[1].endswith(".bib") and not re.search(r"https?://", r["evidence"]) \
+                and not any((root / t.strip("`'\"(),;")).is_file() for t in r["evidence"].split()):
+            bad("VERIFIED source without the URL or file that was opened")
         if verdict in ("GAP", "INCORRECT", "STALE"):
             named = set(re.findall(r"\bIssue (\d+)\b", r["evidence"], re.I))
             cited |= named
@@ -173,13 +177,14 @@ def selftest():
             'T1,paper.tex:2,"Theorem 1, the bound",PROVED,,REPORT.md Proofs,D1\n'
             'E1,paper.tex:3-4,Equation 1,INCORRECT,HIGH,Issue 1: sign error,D1; src/gate.py:2\n'
             'N1,paper.tex:4,Mean delay 3.2,VERIFIED,,checks/n1.py prints 3.2,results/run1\n'
-            'C1,paper.tex:5,Our gate is faster,VERIFIED,,follows from N1,N1\n')
-    report = ("| Verdict | Main | Total |\n|---|---|---|\n| PROVED | 1 | 1 |\n| VERIFIED | 0 | 3 |\n"
+            'C1,paper.tex:5,Our gate is faster,VERIFIED,,follows from N1,N1\n'
+            'S1,refs.bib:1,Smith 2020,VERIFIED,,opened https://doi.org/10.1/x and read Theorem 2,none\n')
+    report = ("| Verdict | Main | Total |\n|---|---|---|\n| PROVED | 1 | 1 |\n| VERIFIED | 0 | 4 |\n"
               "| INCORRECT | 1 | 1 |\n\n### Issue 1 (HIGH): Sign error\n")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         ledger = root / "ledger.csv"
-        for name, text in {"paper.tex": "a\nb\nc\nd\ne\n", "src/gate.py": "x\ny\n", "results/run1/a.csv": "1\n"}.items():
+        for name, text in {"paper.tex": "a\nb\nc\nd\ne\n", "refs.bib": "x\n", "src/gate.py": "x\ny\n", "results/run1/a.csv": "1\n"}.items():
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             (root / name).write_text(text, encoding="utf-8")
 
@@ -189,6 +194,7 @@ def selftest():
             return load(ledger)
 
         assert not check(rows(), report, root), check(rows(), report, root)
+        assert not check(rows("https://doi.org/10.1/x", "refs.bib"), report, root)   # a local file counts too
         for old, new, expected in [
             ("paper.tex:5", "Table 3 row 2", "location is not path:line"),
             ("paper.tex:5", "paper.tex:500", "no existing line"),
@@ -201,9 +207,10 @@ def selftest():
             ("follows from N1,N1", ",N1", "no evidence"),
             ("follows from N1,N1", "follows from N1,N9", "dependency 'N9'"),
             ("everywhere,none", "everywhere,", "dependencies are empty"),
+            ("opened https://doi.org/10.1/x and read Theorem 2", "well-known paper", "VERIFIED source without"),
             ("Issue 1:", "Issue 7:", "names no Issue number"),
             ("Issue 1:", "Issue 7:", "Issue 1 is in the report, but no"),
-            ("bound\",PROVED", "bound\",VERIFIED", "the report counts 3 VERIFIED, the ledger 4"),
+            ("bound\",PROVED", "bound\",VERIFIED", "the report counts 4 VERIFIED, the ledger 5"),
         ]:
             found = check(rows(old, new), report, root)
             assert any(expected in kind for kind in found), (expected, dict(found))

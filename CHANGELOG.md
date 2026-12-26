@@ -6,19 +6,52 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
 ### Added
 
+- A new README for people who have never used a skill: install, ask, and see a result on the first screen, then every
+  skill with an example request, starter sets, and plain-language help.
+- `research-workflow-map` has `scripts/check_setup.py`. It shows which tools are installed, which are missing, and
+  which skills are ready. It installs nothing.
+- Every skill has a `compatibility` field that says what it needs. `docs/SKILLS_CATALOG.md` now also says what to type,
+  what you get, and what changes in your files.
+- `examples/`: a made-up paper with seven planted errors, and the unedited output of two `math-audit` runs and of the
+  `reference-verify` script for it.
+- `docs/PLATFORM_COMPATIBILITY.md` records the first live tests in Claude Code: skill selection for 25 requests, and two
+  complete `math-audit` runs.
+- `docs/PAPER_CYCLE.md`, `docs/RESPONSIBLE_USE.md`, `CODE_OF_CONDUCT.md`, a pull request template, and
+  `.gitattributes`.
 - `skills/clean-user-facing-text/THIRD_PARTY_NOTICES.md`: the MIT notices of the three projects this skill adapts
   (PyModel/watermark-remover, blader/humanizer, conorbronsdon/avoid-ai-writing). `docs/LICENSE_AND_ATTRIBUTION.md`
   now credits all three.
-- `tests/test_selftests.py` runs the self-test of every skill script that has one, and replaces
-  `tests/test_math_checkers.py`. The cover-letter check is skipped where LaTeX is missing.
+- Tests for the self-tests of every skill script that has one, for overlapping descriptions, for the setup checker, and
+  for the install commands in the README. The cover-letter check is skipped where LaTeX is missing.
 
 ### Changed
 
+- `clean-user-facing-text` is about hidden characters and clear wording only. The guidance on AI detectors and
+  watermarks is gone, and its scorer is described as a wording check. The commands and the JSON output are the same.
+- `universal-manuscript-polish` loads less text at the start: Standards S1 to S21 and the report templates moved,
+  unchanged, to `references/`.
 - Descriptions of `peer-review`, `response-to-reviewer`, `finding-gap`, `literature-review`, `text-humanizer`, and
-  `clean-user-facing-text` no longer claim the same requests, and each names the skill to use instead.
-  `peer-review` hands response letters to `response-to-reviewer`. `tests/test_skill_links.py` checks the pairs.
+  `clean-user-facing-text` no longer claim the same requests, and each names the skill to use instead. `peer-review`
+  hands response letters to `response-to-reviewer`. `readme-improvement` now says when to use it.
+- Step 12 of the paper cycle is called "Make the writing natural".
+
+### Fixed
+
+- `math-audit` no longer accepts a source as verified from memory. The evidence must hold the link or file that was
+  opened, and `check_math_audit.py` checks this. In the first live test, the skill described web searches that it did not
+  do. In the second, it looked the references up.
+- `figure-rebuild`, `highlighted-pdf-from-reviews`, `finding-gap`, `text-humanizer`, and `response-to-reviewer` call
+  their scripts by full path, so they work from any folder.
+- `repo-forensic-audit` and `finding-gap` save their reports in your working folder. They named a folder that exists in
+  one hosted environment only.
+
+### Removed
+
+- Two empty placeholder files of an editor tool (`.github/copilot-instructions.md`, `.windsurf/`).
 
 ## [1.2.0] - 2026-12-26
 

@@ -1,6 +1,7 @@
 ---
 name: repair-paper
 description: Use when a research manuscript (LaTeX .tex, Word .docx, or Markdown) must be revised against an existing forensic writing audit, such as an audit.md from audit-paper with numbered issues (I-001...), together with a MASTER_PAPER_ASSESSMENT.md from research-auditor with numbered findings (R-001...) when one exists, and every issue and finding must be repaired or accounted for. Trigger on "repair-paper", "repair my paper", "fix the issues in audit.md", "apply the audit", "restore clarity from the audit", "fix every audit issue", "fix the weaknesses from audit-paper and research-auditor". Do NOT trigger when no audit exists yet (audit-paper), for open-ended polishing (universal-manuscript-polish), for reviewer response letters (response-to-reviewer), or for reviewer-driven rewrites (manuscript-revision).
+compatibility: "Needs Python and the universal-manuscript-polish skill. LaTeX papers also need LaTeX."
 ---
 
 # Repair Paper: Audit-Driven Manuscript Repair

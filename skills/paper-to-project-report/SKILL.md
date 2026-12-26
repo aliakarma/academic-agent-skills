@@ -1,6 +1,7 @@
 ---
 name: paper-to-project-report
 description: Use when turning an academic paper (LaTeX .tex, any venue, concept paper or full study) into an implementation-oriented engineering specification, reproducibility audit, or GSD-ready PROJECT_REPORT.md, or when the user asks to convert a paper into requirements, roadmap phases, a project spec, or an implementation plan for a coding workflow. Trigger on "paper to project report", "paper-to-project-report", "paper to md", "paper-to-md", "make a project report from my paper", "engineering spec from this paper", "GSD handoff for this paper".
+compatibility: "Needs Python."
 ---
 
 # Paper to Project Report

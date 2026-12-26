@@ -1,9 +1,12 @@
 ---
 name: finding-gap
 description: Evidence-grounded research gap discovery for papers, theses, grant proposals, and graduate applications. Maps a literature into clusters; finds contradictions, recurring future-work calls nobody has solved, and methodology, population/context, theory, variable, time/data, policy, and assumption gaps; stress-tests a proposed gap as a skeptical PhD supervisor; and synthesizes one defensible PhD-level gap with research questions, hypotheses, method, and variables. Every gap claim is backed by a logged search (Consensus, Scholar Gateway, web) and a verified source ledger. Use whenever the user wants to find, validate, or sharpen a research gap, novelty claim, or contribution, asks what is missing or unresolved in a literature, whether an idea is really a gap, or what to research next, or needs a problem statement for a paper or proposal, even if the word gap is never used. Not for testing a drafted paper's novelty claims against its field (literature-review) or reviewing it (peer-review).
+compatibility: "Needs web access. LaTeX is needed only for the PDF report. Works best with the Consensus and Scholar Gateway connectors, and falls back to web search."
 ---
 
 # Finding-Gap
+
+> **Paths.** `${CLAUDE_SKILL_DIR}` is the folder that holds this SKILL.md. Claude Code fills it in. In other agents, replace it with that folder's path. `scripts/`, `references/`, and `assets/` below are in that folder.
 
 Evidence-grounded research gap discovery, run the way a senior researcher and a skeptical supervisor would run it together.
 
@@ -103,7 +106,7 @@ Run M9 on the final gap and on the strongest alternates before presenting them a
 
 **Single module (Quick):** answer in chat using the module's output template. Put anything the user would paste into a manuscript (gap statements, research questions, hypotheses, related-work synthesis paragraphs, conceptual-model figures) in LaTeX code blocks, because the user writes research content in LaTeX. Use `\cite{key}` only with keys from the Source Ledger, and provide the matching BibTeX entries built from retrieved metadata.
 
-**Full pipeline or M10 (Deep):** produce files in `/mnt/user-data/outputs/`:
+**Full pipeline or M10 (Deep):** produce files in a `gap_analysis/` folder in the current working folder:
 - `gap_analysis.tex`, built from `assets/gap_report_template.tex`, and compiled `gap_analysis.pdf` (`latexmk -pdf`), fixing compile errors before delivery
 - `references.bib` containing only ledger entries, with a note recommending a bibtex-validator pass before use in a manuscript
 - `source_ledger.csv` and `search_log.csv`
@@ -137,6 +140,6 @@ Run order and the full map: `research-workflow-map`. Invoke these with the Skill
 - `references/modules.md`: detailed protocols and output templates for M0–M12. Read the relevant module sections before running them.
 - `references/search-protocol.md`: tool roster, query construction, search passes, Source Ledger and Search Log formats, extraction coding guide, no-tools fallback, and coverage statements.
 - `references/gap-evaluation.md`: gap taxonomy, scoring rubric, gates and kill criteria, red flags for weak gaps, the full M9 stress-test protocol, gap-statement formulas, calibrated language, and LaTeX snippets.
-- `scripts/gap_matrix.py`: corpus analytics from the extraction sheet. Run `python3 scripts/gap_matrix.py --help`.
+- `scripts/gap_matrix.py`: corpus analytics from the extraction sheet. Run `python "${CLAUDE_SKILL_DIR}/scripts/gap_matrix.py" --help`.
 - `assets/extraction_template.csv`: header-only coding sheet.
 - `assets/gap_report_template.tex`: LaTeX report skeleton for Deep deliverables.

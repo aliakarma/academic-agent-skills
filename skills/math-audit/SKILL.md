@@ -3,6 +3,7 @@ name: math-audit
 description: Audits a research paper's math, numbers, code, and citations without editing the paper, and records one evidence-backed verdict per theorem, equation, reported number, and cited source in audit/. Use when the user asks to check the proofs, equations, or reported results of a paper. Manual only. Run /math-audit [paper path].
 argument-hint: "[extra instructions, e.g. a paper path]"
 disable-model-invocation: true
+compatibility: "Needs Python, sha256sum (included in Git for Windows), and web access to open cited sources."
 ---
 
 # Math Audit
@@ -51,7 +52,7 @@ If it says that no row rests on a changed file, read that change yourself and na
 4. **Code.** Map each equation and algorithm to the lines that implement it. Report mismatches, undisclosed behavior, and missing settings.
 5. **Numbers.** Trace each number to the raw results and recompute it with your own code, because the project's analysis script would repeat its own bugs. Check statistics, ties, rounding, and whether repeated runs were counted as independent.
 6. **Reporting.** Look for omitted settings, failed cases, post hoc analyses presented as planned, and claims stronger than the evidence.
-7. **Citations.** Give every cited source its own row. Open each one you can, and check that it exists and says what the paper claims. A matching title only shows that it exists. List the sources you could not open.
+7. **Citations.** Give every cited source its own row, located at its line in the bibliography. Open each one you can with a web tool, and check that it exists and says what the paper claims. A matching title only shows that it exists. For a VERIFIED source, the evidence holds the URL or the local file that you opened in this run. What you remember about a source is not evidence: if you opened nothing, the verdict is UNVERIFIABLE. List the sources you could not open.
 8. **Stale content.** Look for old statements, numbers, figures, and references, and for PDFs older than their source.
 
 Write each verdict to the ledger as soon as you reach it. An empty verdict means "not audited yet". After an interruption or a context compaction, read `${CLAUDE_SKILL_DIR}/SKILL.md` and the ledger again, and continue with the empty rows.
@@ -74,7 +75,7 @@ Give each item exactly one:
 - A result that needs an unstated assumption is INCORRECT if it fails without that assumption, and GAP if you cannot tell. It is never PROVED.
 - A definition or assumption is VERIFIED if it is well formed and used consistently. Note any assumption that is unrealistic or that the experiments violate.
 - Give evidence for every verdict: `path:line`, a script with its actual output, or the source you opened.
-- Never invent results, sources, or proof steps. Never change a test, tolerance, or seed to make a check pass.
+- Never invent results, sources, or proof steps. Never write that you searched a database, opened a page, or ran a tool unless you did so in this run. Never change a test, tolerance, or seed to make a check pass.
 - Before an expensive rerun, give the command and its estimated cost, and ask.
 
 Give a severity to every verdict except PROVED and VERIFIED:

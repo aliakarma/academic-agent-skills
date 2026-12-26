@@ -3,6 +3,7 @@ name: math-fix
 description: Fixes the issues that math-audit recorded in audit/REPORT.md and audit/ledger.csv, together with every claim that depends on them. Use after math-audit, not for the writing issues in audit.md (repair-paper). Manual only. Run /math-fix [which issues].
 argument-hint: "[extra instructions, e.g. which issues to fix]"
 disable-model-invocation: true
+compatibility: "Needs Python, LaTeX, and the math-audit and universal-manuscript-polish skills. Uses Git when the project has it."
 ---
 
 # Math Fix

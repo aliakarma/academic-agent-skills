@@ -3,6 +3,7 @@ name: paper-format-converter
 description: Convert an existing research manuscript (LaTeX, Word, Markdown, or PDF) into the current official format of a named journal or conference. Researches the venue's official author guidelines, downloads its official template, and builds a "[Venue] Format" folder with Journal-Guidelines.md, the converted paper, remaining-issues.md, and conversion-report.md. Manual use only. Run /paper-format-converter [journal or conference name].
 argument-hint: "<journal or conference name> [--paper <path>] [--type <article type>] [--stage submission|camera-ready] [--out <dir>]"
 disable-model-invocation: true
+compatibility: "Needs Python, LaTeX, Poppler, and web access."
 ---
 
 # Paper Format Converter

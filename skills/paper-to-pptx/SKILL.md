@@ -1,6 +1,7 @@
 ---
 name: paper-to-pptx
 description: Use when the user wants a research paper or manuscript (LaTeX .tex, optionally with its .bib, figures and compiled PDF) turned into an editable PowerPoint .pptx talk deck for a conference, seminar, defense or university presentation, with every slide faithful to the paper. Trigger on "paper-to-pptx", "make slides from my paper", "presentation from paper.tex", "conference talk deck", "15-slide presentation of this paper", "turn my manuscript into a PowerPoint". Do NOT trigger for decks with no source paper (pitch decks, coursework, business plans), for editing an existing .pptx only (pptx skill), for posters, or for converting a paper to another paper format.
+compatibility: "Needs Python with python-pptx and Pillow, Node.js with pptxgenjs, LaTeX, Poppler, and Anthropic's pptx skill (not included). PDF export needs Windows with PowerPoint."
 ---
 
 # Paper to PPTX: Faithful Research Talk Deck

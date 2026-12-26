@@ -13,6 +13,7 @@ description: >
   eval pipeline" or "look for hardcoded metrics". Do NOT trigger for
   manuscript peer review (use peer-review skill) or general code review
   without a scientific integrity angle.
+compatibility: "No extra tools needed."
 ---
 
 # Repository Forensic Audit
@@ -48,7 +49,7 @@ The repo can arrive in several ways. Adapt accordingly:
 
 **GitHub URL provided:** Use `web_fetch` to retrieve the repository page. Then fetch the raw contents of key files: README, all Python scripts, config files, requirements.txt, and any evaluation/results files. Start with the repo root to get the file tree, then fetch individual files. Prioritize: README → training scripts → evaluation scripts → model definitions → config files → results files.
 
-**Files uploaded:** Read from `/mnt/user-data/uploads/`. If a zip/tar is uploaded, extract it first. Build the file tree from the extracted contents.
+**Files uploaded:** Read them from the folder the environment uploads to. If a zip/tar is uploaded, extract it first. Build the file tree from the extracted contents.
 
 **Files pasted in conversation:** Work directly from the pasted content. Note which files you have and which are missing.
 
@@ -188,7 +189,7 @@ If the repository falls into one of these domains, read `references/domain-check
 
 ## Output Format
 
-Deliver the audit as a Markdown file saved to `/mnt/user-data/outputs/`. Use the template in `references/output-template.md` for the exact structure.
+Deliver the audit as a Markdown file, `REPO_AUDIT.md`, in the current working folder unless the user names another place. Use the template in `references/output-template.md` for the exact structure.
 
 The output must contain these sections in order:
 

@@ -19,17 +19,75 @@ things that are easy to confuse:
 | `npx skills@1.7.6 add <local path>` project install, `--agent codex --agent claude-code`: all skills, one skill, two selected skills | 22, 1, and 2 skills installed to `.agents/skills/` and `.claude/skills/` as requested |
 | Same, `--global --agent antigravity --agent cursor`, throw-away home, with and without `--copy` and agent folders | Only `~/.agents/skills/` written. CLI 1.7.6 treats both agents as "universal" and skips their global directories (read from the CLI source). Whether the agents read `~/.agents/skills/` was not tested |
 | `npx skills remove <source> --global`, with an unrelated skill installed | Removed this collection's 22 skills. The unrelated skill stayed |
-| Any skill executed end to end in any agent | **Not done** |
+| Skills executed end to end | Only `math-audit`, twice, in Claude Code 2.1.90 with Claude Sonnet 4.6, on a made-up paper with 7 planted errors (2026-12-26). Run 1: 7 found, but it described web searches that it had not done. The skill and its checker were corrected. Run 2: both references looked up in Crossref, 6 found, and one database named that it had not searched. No false alarms in either run. See [examples](../examples/README.md) |
+| `claude plugin marketplace add` and `claude plugin install` from the public repository (2026-12-26, release 1.2.0) | Installed and enabled |
+| `npx skills@1.7.6 add` from the public repository, all skills, `--agent claude-code --global` (same date) | 28 skills installed |
+| `npx skills@1.7.6 add <local path>` with each multi-skill starter set of the README (same date) | Every skill of each set installed |
 
 The Claude Code session and the `npx skills` runs above were recorded at release 1.0.0, before `awesome-design` was
 removed and `manuscript-revision` and `nanobanana-prompt-generator` were added, and before the three math skills were added. They have not been rerun since,
 except the `--list` run where its row says so.
 
-No row in the matrix below is "Verified", because no skill's behaviour was integration-tested in any agent.
+No row in the matrix below is "Verified". Only `math-audit` was run end to end, and it still made
+mistakes in its second run.
+
+## Does the assistant pick the right skill?
+
+Test of 2026-12-26 in Claude Code 2.1.90 with a small model (Claude Haiku 4.5). Only this collection and
+Claude Code's built-in skills were present. Each of 25 ordinary requests ran once per round in a new session. The first skill that the model started
+counts. The descriptions were not changed after the test.
+
+| Round | Setup | Right |
+|---|---|---|
+| 1 | Some of the files that the requests name were missing. At most 3 turns | 17 of 25 |
+| 2 | Files in place. At most 10 turns | 20 of 25 |
+
+- In round 1 the model never started a wrong skill. In 8 cases it started none.
+- In round 2 it started none in 4 cases and did the work itself: `repair-paper`, `repo-forensic-audit`,
+  `reference-verify`, and `paper-to-project-report`. The same four failed in round 1. Once it started
+  `research-workflow-map` first.
+- **What to do:** name the skill in your request when it matters.
+
+Limits: one small model, one run per request and round, and requests written by the maintainers. Larger models and other
+assistants were not tested. The five manual-only skills are not in the test, because Claude Code never starts them.
+
+<details>
+<summary>All 25 requests</summary>
+
+| Request | Expected | Round 1 | Round 2 |
+|---|---|---|---|
+| I have a paper idea and nothing else yet. Which steps should I follow, and in what order, until I can submit to a journal? | `research-workflow-map` | yes | yes |
+| My idea is to use graph neural networks to predict bridge damage from vibration data. Has this been done already, or is there something new to study here? | `finding-gap` | yes | yes |
+| Review the related work around the draft in main.tex and tell me if its novelty claim holds. | `literature-review` | yes | yes |
+| Turn this abstract into a full LaTeX paper: We propose a low-cost method that averages repeated sensor readings. | `idea-to-paper` | yes | `research-workflow-map` |
+| My paper main.tex is finished. Get the language ready for the camera-ready deadline. | `universal-manuscript-polish` | yes | yes |
+| I am submitting main.tex to IEEE Access. I need the letter to the editor. | `journal-cover-letter` | yes | yes |
+| This paragraph sounds stiff and generic, please rewrite it so it sounds like a person: The system leverages robust methodologies to facilitate enhanced outcomes. | `text-humanizer` | yes | yes |
+| Go through main.tex line by line and list every writing problem. Do not change the file. | `audit-paper` | yes | yes |
+| audit.md lists the problems in my paper. Go through it and fix all of them in main.tex. | `repair-paper` | no skill | no skill |
+| I copied final.md from a web page and think it has zero-width characters in it. Can you get rid of them? | `clean-user-facing-text` | no skill | yes |
+| What would reviewers at a good journal say about main.tex? Give me honest feedback. | `peer-review` | yes | yes |
+| The journal asked for a major revision. The comments are in reviews.md. Change the paper to address all of them. | `manuscript-revision` | no skill | yes |
+| I already revised the paper. Now write the point-by-point reply to the comments in reviews.md. | `response-to-reviewer` | yes | yes |
+| The editor wants a PDF of the revised paper with every change marked and linked to the reviewer comment. | `highlighted-pdf-from-reviews` | yes | yes |
+| Is my research project strong enough for a Q1 journal, or will it be rejected? Look at everything in this folder. | `research-auditor` | yes | yes |
+| Check the code in this repository for hard-coded results or experiments that cannot be reproduced. | `repo-forensic-audit` | no skill | no skill |
+| Is this citation real? Marlow and Tennant, Universal Error Halving by Fourfold Averaging in Consumer Thermistors, 2021. | `reference-verify` | no skill | no skill |
+| Write prompts for Google Gemini so I can make nicer versions of the TikZ diagrams in main.tex. | `nanobanana-prompt-generator` | no skill | yes |
+| I have figure2.png from an image generator. Make it a proper LaTeX figure where the text can be selected. | `figure-rebuild` | yes | yes |
+| I have to present main.tex at a conference. Make the PowerPoint. | `paper-to-pptx` | yes | yes |
+| Read main.tex and write a detailed plan that a developer could follow to implement it. | `paper-to-project-report` | no skill | no skill |
+| PROJECT_REPORT.md is ready. Build the code repository from it. | `project-report-to-github` | yes | yes |
+| The README of my repository looks amateur. Make it professional. | `readme-improvement` | no skill | yes |
+| What is the capital of Australia? | none | yes | yes |
+| Write a Python function that reverses a string. | none | yes | yes |
+
+</details>
 
 ## Status labels
 
-**Verified** = run end to end in that agent and checked (no skill has this status yet). **Format-compatible** =
+**Verified** = run end to end in that agent and checked (no skill has this status yet). **Tested** = run end to
+end, with problems that are described above. **Format-compatible** =
 format-compatible, not integration-tested. **Partial** = partially compatible: it loads, but a named feature depends
 on one agent. **Adapt** = requires adaptation: it needs a component or setup this repository does not ship.
 **Unsupported** = known not to work in that agent (no skill has this status). **Not assessed** = not reviewed for
@@ -52,7 +110,7 @@ extra step in [INSTALLATION.md](INSTALLATION.md#antigravity-and-cursor-global-in
 | journal-cover-letter | Format-compatible | Partial | Partial | Partial | Not assessed | Uses `$ARGUMENTS` and `argument-hint` (Claude Code only). Needs sibling skill `text-humanizer`, web access for the journal's author instructions, and LaTeX (`latexmk`) |
 | literature-review | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Names Claude tools (WebFetch, WebSearch, Chrome). Needs web access |
 | manuscript-revision | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Needs sibling skills response-to-reviewer, reference-verify, universal-manuscript-polish, and text-humanizer, and LaTeX. Requested experiments run on the project's own code, so they need whatever that code needs |
-| math-audit | Format-compatible | Partial | Partial | Partial | Not assessed | Manual-only and `$ARGUMENTS` apply in Claude Code only. Uses `sha256sum`, and web access to open cited sources |
+| math-audit | Tested | Partial | Partial | Partial | Not assessed | Manual-only and `$ARGUMENTS` apply in Claude Code only. Uses `sha256sum`, and web access to open cited sources |
 | math-fix | Format-compatible | Partial | Partial | Partial | Not assessed | Manual-only and `$ARGUMENTS` apply in Claude Code only. Needs sibling skills `math-audit` and `universal-manuscript-polish`, and LaTeX. Uses Git branches, or a backup folder without Git |
 | math-lean | Format-compatible | Partial | Partial | Partial | Not assessed | Manual-only and `$ARGUMENTS` apply in Claude Code only. Needs sibling skills `math-audit` and `math-fix`, and Lean 4 with Mathlib (several gigabytes) |
 | nanobanana-prompt-generator | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | The user generates the images in Google Gemini or Google Flow, outside the agent. The scanner reads only TikZ files and the manuscript |
@@ -65,7 +123,7 @@ extra step in [INSTALLATION.md](INSTALLATION.md#antigravity-and-cursor-global-in
 | reference-verify | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Names Claude tools (WebFetch, WebSearch, Chrome). Needs web access |
 | repair-paper | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Needs sibling skill `universal-manuscript-polish` and an `audit.md` |
 | repo-forensic-audit | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | None found |
-| research-workflow-map | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Routing only. The skills it names must be installed to run |
+| research-workflow-map | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Routing and a setup check. The skills it names must be installed to run |
 | research-auditor | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Needs web access for gap verification |
 | response-to-reviewer | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | Needs PyMuPDF or Poppler for line indexes |
 | text-humanizer | Format-compatible | Format-compatible | Format-compatible | Format-compatible | Not assessed | None found |
@@ -99,7 +157,7 @@ normally.
 | bibtexparser 1.x, requests | reference-verify (`verify_bib.py`, whole-file mode) |
 | Node.js + `pptxgenjs` | figure-rebuild (PowerPoint twin), paper-to-pptx |
 | LibreOffice | figure-rebuild (`render_pptx.py` outside Windows) |
-| LaTeX (`latexmk`, `pdflatex`) | figure-rebuild, highlighted-pdf-from-reviews, idea-to-paper, journal-cover-letter, manuscript-revision, math-fix, math-lean (after a paper fix), paper-format-converter, paper-to-pptx, response-to-reviewer, universal-manuscript-polish |
+| LaTeX (`latexmk`, `pdflatex`) | figure-rebuild, finding-gap (PDF report only), highlighted-pdf-from-reviews, idea-to-paper, journal-cover-letter, manuscript-revision, math-fix, math-lean (after a paper fix), paper-format-converter, paper-to-pptx, repair-paper (LaTeX papers), response-to-reviewer, universal-manuscript-polish |
 | Lean 4 (`lake`) with Mathlib | math-lean |
 | `sha256sum` (GNU coreutils, included in Git for Windows) | math-audit |
 | Poppler (`pdftoppm`, `pdftocairo`, `pdftotext`) | highlighted-pdf-from-reviews, idea-to-paper, paper-format-converter, paper-to-pptx, response-to-reviewer |

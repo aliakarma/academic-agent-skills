@@ -1,6 +1,7 @@
 ---
 name: research-auditor
 description: Use when a research project folder needs an independent, evidence-based diagnosis before revision or submission - the user wants to know what the paper really claims, whether its research gap survives an independent literature check, how it sits against the closest prior work, whether the target journal actually fits, and what would block acceptance. Trigger on "audit my paper's claims", "audit my research", "research auditor", "master paper assessment", "is my research gap real", "verify my novelty claims", "check whether this gap exists", "journal fit", "where does my paper sit in the literature", "what is wrong with my paper", "MASTER_PAPER_ASSESSMENT". Also trigger when a whole manuscript folder is handed over with "assess this before I submit". Do NOT trigger for line-by-line writing audits (use audit-paper), simulated peer review (use peer-review), reviewer-driven rewriting (use manuscript-revision), repository integrity audits (use repo-forensic-audit), or house-style formatting (use MDPI-Format).
+compatibility: "Needs web access."
 ---
 
 # Research Auditor — Master Paper Assessment

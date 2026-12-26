@@ -1,9 +1,12 @@
 ---
 name: highlighted-pdf-from-reviews
 description: Use when a journal resubmission needs a highlighted revised manuscript, marked-up version, "changes highlighted" PDF or reviewer-comment change map built from a LaTeX manuscript and its Response to Reviewers, especially when every revision must carry reviewer-comment IDs (R1.1, R2-05) and an editor must trace comments to pages. Not for writing the response letter itself or for Word (.docx) manuscripts.
+compatibility: "Needs Python, LaTeX (latexmk), and Poppler. LaTeX papers only."
 ---
 
 # Highlighted PDF from Reviews
+
+> **Paths.** `${CLAUDE_SKILL_DIR}` is the folder that holds this SKILL.md. Claude Code fills it in. In other agents, replace it with that folder's path.
 
 ## Overview
 
@@ -19,7 +22,7 @@ The Response to Reviewers says **why** and **which ID**. The revised manuscript 
 2. **Inventory the IDs.** List every comment ID in the letter, including general assessments and language comments. If the letter also lists numbered author-initiated corrections that have no IDs, label them `AC-1`, `AC-2`, … and explain this in the guide intro. Do not invent any other IDs.
 3. **Establish what changed, per ID.**
    - *Original submission available:* use `latexdiff old.tex new.tex` or `git diff --word-diff` as the evidence of change, then attach IDs from the letter.
-   - *Original not available:* resolve the letter's page and line citations on the clean PDF with `python scripts/pdf_lines.py main.pdf 281-292 1371` and map them to source sentences.
+   - *Original not available:* resolve the letter's page and line citations on the clean PDF with `python "${CLAUDE_SKILL_DIR}/scripts/pdf_lines.py" main.pdf 281-292 1371` and map them to source sentences.
    - **Reviewer-quote rule:** if a reviewer's comment quotes or describes text as already present (for example "the reach function ψ = …"), that text predates the revision. Highlight only what was added around it, and list the excluded locations in the guide's *cannot be shown* section.
    - If a claimed revision is absent from the files, add no highlight. Record it, with its ID, in that same section as not verifiable.
 4. **Pick a treatment per element** (see Quick Reference). Use sentence or clause precision for edits to existing paragraphs, boxes for new or rewritten paragraphs, and float boxes for new or revised tables and figures.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,3 +55,23 @@ def test_required_links_in_the_map_appear_in_the_skill():
     for name, uses in re.findall(r"^\| ([a-z0-9-]+) \| [^|]* \| ([^|]*) \|", SKILLS[MAP], re.M):
         for dep in re.findall(r"([a-z0-9-]+)(?: scripts)? \(required", uses):
             assert dep in related_section(SKILLS[name]), f"{name} should name required {dep}"
+
+
+def test_setup_checker_agrees_with_the_skills():
+    checker = runpy.run_path(str(ROOT / "skills" / MAP / "scripts" / "check_setup.py"))
+    assert set(checker["NEEDS"]) == set(SKILLS)
+    # Every tool and sibling skill in the checker is also in the skill's own `compatibility` line, which users read.
+    for skill, needs in checker["NEEDS"].items():
+        line = re.search(r'^compatibility: "(.*)"$', SKILLS[skill], re.M).group(1).lower()
+        wanted = [t for need in needs for t in need.split("|")] + checker["SIBLINGS"].get(skill, [])
+        assert [w for w in wanted if w.lower() not in line] == [], skill
+
+
+def test_install_commands_name_real_skills_and_include_what_they_need():
+    siblings = runpy.run_path(str(ROOT / "skills" / MAP / "scripts" / "check_setup.py"))["SIBLINGS"]
+    commands = re.findall(r"^npx skills add .*--skill [a-z].*$", (ROOT / "README.md").read_text(encoding="utf-8"), re.M)
+    assert len(commands) >= 5
+    for command in commands:
+        chosen = set(re.findall(r"--skill ([a-z0-9-]+)", command))
+        assert chosen <= set(SKILLS)
+        assert {s for c in chosen for s in siblings.get(c, [])} <= chosen, command

@@ -4,6 +4,7 @@ description: ASD-STE100 Visual Research Explainer. Turns a research paper, conce
 argument-hint: "<what to explain, and the source file if it is not obvious>"
 disable-model-invocation: true
 user-invocable: true
+compatibility: "Needs Python with PyMuPDF, and your own authorized copy of the ASD-STE100 Issue 9 PDF (not included)."
 ---
 
 # ASD-STE100 Visual Research Explainer

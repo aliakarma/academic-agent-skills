@@ -2,6 +2,7 @@
 name: journal-cover-letter
 description: Use when the user wants a cover letter, submission letter, or letter to the editor for submitting a research manuscript (.tex, .docx, .pdf, .md, .txt) to a journal, including a new submission after a rejection elsewhere, or wants an existing submission cover letter rewritten or checked. Researches the target journal's current author instructions and scope, writes a journal-specific letter grounded in what the manuscript shows, and produces a compiled, verified one-page LaTeX/PDF pair (cover_letter.tex, cover_letter.pdf). Not for reviewer response or rebuttal letters (use response-to-reviewer).
 argument-hint: "<journal name> [--paper <path>] [--type <article type>] [--out <dir>] [--editor <name>]"
+compatibility: "Needs Python, LaTeX, web access, and the text-humanizer skill."
 ---
 
 # Journal Cover Letter

@@ -1,11 +1,13 @@
 # Installation
 
-Three ways to install, from simplest to most manual. Every method uses the same files in `skills/`.
+New here? Follow [Start here](../README.md#start) in the README. This page has the details.
 
-Test status. Commands marked *(tested)* were run on 2026-11-07 with Vercel Skills CLI 1.7.6 (the latest release on
-that date) and Claude Code 2.1.90 on Windows 11, inside throw-away home and project directories. The source was a
-copy of exactly the files this repository publishes, not the GitHub repository itself. Commands marked
-*(documented)* follow the official documentation but cannot be tested until the GitHub repository is public.
+There are three ways to install, from simplest to most manual. Every method uses the same files in `skills/`.
+
+Commands marked *(tested)* were run on Windows 11 with Vercel Skills CLI 1.7.6 and Claude Code 2.1.90, in throw-away
+folders. On 2026-12-26 the plugin install and the `npx` install of every skill for Claude Code were also run from the
+public GitHub repository (release 1.2.0). Commands marked *(documented)* follow the official documentation and were not
+run.
 
 ## Prerequisites
 
@@ -18,15 +20,24 @@ copy of exactly the files this repository publishes, not the GitHub repository i
 | Lean 4 with Mathlib (several gigabytes) | Only `math-lean`, which asks before it installs anything |
 | `PyMuPDF`, `Pillow`, `python-pptx`, `pptxgenjs` | Only the skills listed in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md#runtime-dependencies) |
 
+### Check your setup
+
+After you install, this lists the tools you have, the ones that are missing, and the skills that are ready. It installs
+nothing. You can also ask your assistant: "Use research-workflow-map to check my setup".
+
+```bash
+python <skills folder>/research-workflow-map/scripts/check_setup.py
+```
+
 ## Method 1: Vercel Skills CLI (multi-agent)
 
 The [Skills CLI](https://github.com/vercel-labs/skills) copies or links skills into each agent's skills directory.
 
 ```bash
-# List the skills in the repository without installing anything (tested with a local path: 22 skills found)
+# List the skills in the repository without installing anything (tested)
 npx skills add aliakarma/academic-agent-skills --list
 
-# Install every skill for one agent, user-wide (tested with a local path)
+# Install every skill for one agent, user-wide (tested)
 npx skills add aliakarma/academic-agent-skills --skill '*' --agent claude-code --global --yes
 
 # Install selected skills (tested with a local path)
@@ -56,8 +67,8 @@ Agent identifiers and the directories the CLI writes to, from the CLI's
 CLI detect your agents or ask. Without `--yes` the CLI asks before it writes anything.
 
 The CLI keeps one canonical copy and links it into each agent (symlink by default, `--copy` to copy instead). In the
-local tests, project installs for Codex and Claude Code installed all 22 skills, one skill, and two selected skills
-as requested.
+local tests, project installs for Codex and Claude Code installed all skills, one skill, and selected skills as
+requested.
 
 ### Antigravity and Cursor global installs
 
@@ -75,7 +86,7 @@ reads `~/.agents/skills/` was not tested. Until you have checked your agent:
 - copy the folders you need from `~/.agents/skills/` into the global skills directory that your agent's own
   documentation names.
 
-Pin a release *(documented)*: `npx skills add aliakarma/academic-agent-skills@v1.0.0 --skill '*' --agent codex -g -y`.
+Pin a release *(documented)*: `npx skills add aliakarma/academic-agent-skills@v1.3.0 --skill '*' --agent codex -g -y`.
 
 ### Update, inspect, and remove
 
@@ -97,7 +108,7 @@ The repository root is both a plugin (`.claude-plugin/plugin.json`) and a market
 (`.claude-plugin/marketplace.json`). All skills install as one plugin named `academic-agent-skills`.
 
 ```bash
-# Register the marketplace, then install the plugin for your user (documented)
+# Register the marketplace, then install the plugin for your user (tested)
 claude plugin marketplace add aliakarma/academic-agent-skills
 claude plugin install academic-agent-skills@academic-agent-skills --scope user
 ```
@@ -142,7 +153,8 @@ Copy whole folders. Skills read their own `scripts/`, `references/`, and `templa
 
 ## Skills that need other skills
 
-Some skills call files in a sibling skill through `${CLAUDE_SKILL_DIR}/../<skill>/`. Install these together:
+Some skills use files from another skill. Install these together, or use a
+[starter set](../README.md#starter-sets), which already includes them:
 
 | Skill | Also install |
 |---|---|

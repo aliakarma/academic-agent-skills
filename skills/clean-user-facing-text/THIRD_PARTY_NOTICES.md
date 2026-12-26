@@ -6,7 +6,7 @@ every copy of the skill.
 | Project | What this skill uses | Copyright |
 |---|---|---|
 | [PyModel/watermark-remover](https://github.com/PyModel/watermark-remover) | The skill itself: `SKILL.md`, reference files, and `scripts/`, with changes | Copyright (c) 2026 elkaix. Its NOTICE file adds: Copyright Mohamed Elkholy and contributors |
-| [blader/humanizer](https://github.com/blader/humanizer) | Rewrite patterns in `scripts/score_stylometry.py` and `references/detectors.md` | Copyright (c) 2025 Siqi Chen |
+| [blader/humanizer](https://github.com/blader/humanizer) | Rewrite patterns in `scripts/score_stylometry.py`, listed in `references/wording-check.md` | Copyright (c) 2025 Siqi Chen |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | Word-replacement entries and tiers in the same two files | Copyright (c) 2026 Conor Bronsdon |
 
 ## MIT License (applies to each project above)

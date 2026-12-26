@@ -93,7 +93,7 @@
         <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
       </circle>
       <text x="32" y="18.5" fill="#E2E8F0" font-family="'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.5">
-        v1.2.0 · AGENT SKILLS SPEC · MIT
+        v1.3.0 · AGENT SKILLS SPEC · MIT
       </text>
     </g>
 
@@ -109,7 +109,7 @@
 
     <!-- Subtitle -->
     <text x="224" y="148" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400">
-      Step-by-step research skills for AI coding assistants — from title &amp; abstract to submission, with every step checked.
+      Step-by-step research skills for AI coding assistants — from title &amp; abstract to submission.
     </text>
 
     <!-- Bottom Highlight Cards (4 verified metric cards) -->

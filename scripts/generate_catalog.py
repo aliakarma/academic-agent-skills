@@ -5,8 +5,8 @@ Usage:
   python scripts/generate_catalog.py          # rewrite both files
   python scripts/generate_catalog.py --check  # exit 1 if either file is out of date (used by CI)
 
-Adding a skill: add one CATALOG entry (category, one-line summary based on what the skill actually does), then run
-this script. The script fails if a skill in skills/ has no entry or an entry has no skill.
+Adding a skill: add one CATALOG entry (category, one-line summary based on what the skill actually does) and one GUIDE
+entry, then run this script. "Needs" comes from the skill's own `compatibility` field. The script fails if a skill in skills/ has no entry or an entry has no skill.
 """
 from __future__ import annotations
 
@@ -124,6 +124,122 @@ CATALOG = {
                            "in docs/assets/."),
 }
 
+# Beginner guide: (use it to, type this, you get, what it changes in the user's files). One line each.
+GUIDE = {
+    "research-workflow-map": ("Find out which skill to use, and in what order",
+        "I have a draft and reviews from a journal. What should I do first?",
+        "The next skill to run, and why. Also a check of your setup",
+        "Nothing"),
+    "finding-gap": ("Find a research gap, or test whether your idea fills one",
+        "Here is my title and abstract. Is this a real research gap? <paste it>",
+        "A tested gap with research questions. A full run writes `gap_analysis/` with a report and a list of checked sources",
+        "Adds new files only"),
+    "literature-review": ("Review the literature around a draft paper",
+        "Do a literature review for main.tex",
+        "`literature_review.md`, and a `literature/` folder with the search log and checked sources",
+        "Adds new files. Edits the paper only when you ask it to"),
+    "idea-to-paper": ("Write a first draft from an idea",
+        "Write a paper from this title and abstract: <paste it>",
+        "A LaTeX project with a PDF, `references.bib`, and `PAPER_REPORT.md`. Results you have not measured are marked as targets",
+        "Adds a new folder"),
+    "universal-manuscript-polish": ("Polish a finished paper before you submit it",
+        "Polish main.tex for submission",
+        "The edited paper, plus a backup, an audit, and a report in `_polish/`",
+        "**Edits your paper**, after a backup"),
+    "paper-format-converter": ("Move a paper to another journal's template",
+        "/paper-format-converter IEEE Transactions on Smart Grid",
+        "A `[Venue] Format/` folder with the converted paper, a report, and a list of remaining issues",
+        "Adds a new folder. Your original stays as it is"),
+    "journal-cover-letter": ("Write a cover letter for a journal",
+        "Write a cover letter to submit main.tex to IEEE Access",
+        "A one-page `cover_letter.tex` and `cover_letter.pdf`",
+        "Adds new files only"),
+    "text-humanizer": ("Make your writing clear, specific, and natural",
+        "Revise this abstract so it is clear and specific: <paste it>",
+        "The revised text, the changes that affect meaning, and questions for you",
+        "**Edits the text** you give it"),
+    "audit-paper": ("Find every writing problem without changing the paper",
+        "Do a writing audit of main.tex",
+        "`audit.md` with numbered issues (I-001, I-002, ...)",
+        "Adds one file"),
+    "repair-paper": ("Fix the issues that the audits found",
+        "Fix every issue in audit.md",
+        "The revised paper, and a report that accounts for every issue",
+        "**Edits your paper**, after a backup"),
+    "clean-user-facing-text": ("Remove hidden characters and tidy finished text",
+        "Check final.md for hidden characters and clean it",
+        "A cleaned copy, with a count of what was removed",
+        "Adds a new copy"),
+    "peer-review": ("Get a simulated review before the real one",
+        "Review my paper main.tex",
+        "Three reviewer reports, an editor's summary, and a list of fixes in order of importance",
+        "Nothing"),
+    "manuscript-revision": ("Revise a paper after reviews",
+        "Address the reviewer comments in reviews.md",
+        "The revised paper, `revision_audit.md` with the status of every comment, and a response letter",
+        "**Edits your paper**, and may run experiments"),
+    "response-to-reviewer": ("Write or check the response letter",
+        "Draft the response to reviewers from reviews.md and the revised main.tex",
+        "A point-by-point letter with checked page, line, and number references",
+        "Adds new files only"),
+    "highlighted-pdf-from-reviews": ("Show the editor what changed",
+        "Make a highlighted version of my revised paper, tagged by reviewer comment",
+        "`<Paper>_Highlighted.pdf` with a map from each comment to its pages",
+        "Adds new files only"),
+    "research-auditor": ("Find out whether the research is ready to submit",
+        "Is this project ready for a Q1 journal?",
+        "`MASTER_PAPER_ASSESSMENT.md` with claims, closest prior work, journal fit, and blockers",
+        "Adds one file"),
+    "repo-forensic-audit": ("Check research code for hidden problems",
+        "Audit this repository for reproducibility problems",
+        "`REPO_AUDIT.md` with findings linked to files and lines",
+        "Adds one file"),
+    "reference-verify": ("Check that references are real and correct",
+        "Check every reference in references.bib",
+        "A report of wrong, retracted, duplicate, and missing entries, and corrected BibTeX",
+        "Adds reports. Edits the `.bib` only when you ask it to"),
+    "math-audit": ("Check the proofs, equations, and numbers in a paper",
+        "/math-audit main.tex",
+        "`audit/REPORT.md` and `audit/ledger.csv` with one verdict per item, each with evidence",
+        "Writes only to `audit/`"),
+    "math-fix": ("Fix the problems that `math-audit` found",
+        "/math-fix",
+        "The corrected paper, with one commit per issue",
+        "**Edits your paper** on a new Git branch. The first commit takes in your uncommitted work"),
+    "math-lean": ("Prove key theorems by computer in Lean 4",
+        "/math-lean",
+        "Lean proofs, and `audit/LEAN_REPORT.md` with a verdict per theorem",
+        "Writes to `audit/`. **May fix your paper** on a new Git branch"),
+    "nanobanana-prompt-generator": ("Get image prompts for redrawing your diagrams",
+        "Write image prompts for my TikZ diagrams",
+        "A prompt per diagram, and `figures/nanobanana/GUIDE.md` with the steps",
+        "Adds new files only"),
+    "figure-rebuild": ("Turn an image into a sharp LaTeX figure",
+        "Rebuild figure2.png as TikZ with selectable text",
+        "`figures/<name>.tex` and `.pdf`, and an editable PowerPoint copy",
+        "Adds new files, and may update the figure in your paper"),
+    "paper-to-pptx": ("Make a slide deck from a paper",
+        "Make slides from main.tex",
+        "`Presentation/Research_Presentation.pptx` with 15 editable slides",
+        "Adds a new folder"),
+    "asd-ste100": ("Explain a paper or codebase in very simple English",
+        "/asd-ste100 Explain main.tex",
+        "An interactive web page that works offline, in `explanations/`",
+        "Adds a new folder"),
+    "paper-to-project-report": ("Turn a paper into a plan for the code",
+        "Turn main.tex into an implementation plan",
+        "`PROJECT_REPORT.md`",
+        "Adds one file"),
+    "project-report-to-github": ("Build the code repository from that plan",
+        "Build the code repository from PROJECT_REPORT.md",
+        "A tested code repository in `Github/`",
+        "Adds a new folder"),
+    "readme-improvement": ("Rewrite a repository's README",
+        "Improve the README of this repository",
+        "A plan first. After you approve it, a new README with matching visuals in `docs/assets/`",
+        "**Edits `README.md`**, after you approve the plan"),
+}
+
 README_START, README_END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 
 
@@ -138,34 +254,46 @@ def load_skills(root: Path) -> dict[str, dict]:
 def check_coverage(skills: dict) -> list[str]:
     problems = [f"skills/{n} has no CATALOG entry in scripts/generate_catalog.py" for n in skills if n not in CATALOG]
     problems += [f"CATALOG entry '{n}' has no skills/{n}/SKILL.md" for n in CATALOG if n not in skills]
+    problems += [f"'{n}' is in only one of CATALOG and GUIDE" for n in sorted(set(CATALOG) ^ set(GUIDE))]
     problems += [f"CATALOG entry '{n}' uses unknown category '{c}'" for n, (c, _) in CATALOG.items() if c not in CATEGORIES]
     return problems
 
 
+def needs(meta: dict) -> str:
+    text = meta.get("compatibility", "No extra tools needed.").removeprefix("Needs ")
+    return text[0].upper() + text[1:]
+
+
 def render_catalog(skills: dict) -> str:
     out = ["# Skills Catalog", "",
-           "<!-- Generated by scripts/generate_catalog.py. Edit the CATALOG table there, then rerun the script. -->", "",
-           f"The collection has **{len(skills)} skills** in {len(CATEGORIES)} categories. \"Manual only\" skills set "
-           "`disable-model-invocation: true`, so Claude Code runs them only when you type their slash command. Other "
-           "agents ignore that field. See [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md) for per-agent status.", ""]
+           "<!-- Generated by scripts/generate_catalog.py. Edit the tables there, then rerun the script. -->", "",
+           f"All **{len(skills)} skills**, in {len(CATEGORIES)} groups. For each one: what to type, what you get, what it changes "
+           "in your files, and what it needs.", "",
+           "- **By itself** means the assistant picks the skill when your request matches. To be sure, name the skill.",
+           "- **Only when you type its command** means Claude Code never starts it on its own. Other assistants may.",
+           "- `<paste it>` is a place for your own text. Replace file names such as `main.tex` with yours.", ""]
     for cat in CATEGORIES:
-        names = [n for n, (c, _) in CATALOG.items() if c == cat and n in skills]
+        names = sorted(n for n, (c, _) in CATALOG.items() if c == cat and n in skills)
         if not names:
             continue
-        out += [f"## {cat}", "", "| Skill | What it does | Invocation |", "|---|---|---|"]
-        for n in sorted(names):
-            mode = "Manual only" if skills[n].get("disable-model-invocation") else "Automatic or by name"
-            out.append(f"| [`{n}`](../skills/{n}/SKILL.md) | {CATALOG[n][1]} | {mode} |")
-        out.append("")
+        out += [f"## {cat}", ""]
+        for n in names:
+            use, say, get, changes = GUIDE[n]
+            mode = "Only when you type its command" if skills[n].get("disable-model-invocation") else "By itself, or by name"
+            out += [f"### [`{n}`](../skills/{n}/SKILL.md)", "", f"**{use}.** {CATALOG[n][1]}", "",
+                    f"- **Type:** `{say}`", f"- **You get:** {get}", f"- **Changes in your files:** {changes}",
+                    f"- **Needs:** {needs(skills[n])}", f"- **Starts:** {mode}", ""]
     return "\n".join(out)
 
 
 def render_readme_table(skills: dict) -> str:
-    rows = ["| Skill | Description | Category |", "|---|---|---|"]
+    out = []
     for cat in CATEGORIES:
+        out += [f"**{cat}**", "", "| Skill | Use it to | Type this |", "|---|---|---|"]
         for n in sorted(n for n, (c, _) in CATALOG.items() if c == cat and n in skills):
-            rows.append(f"| [`{n}`](skills/{n}/SKILL.md) | {CATALOG[n][1]} | {cat} |")
-    return "\n".join(rows)
+            out.append(f"| [`{n}`](skills/{n}/SKILL.md) | {GUIDE[n][0]} | `{GUIDE[n][1]}` |")
+        out.append("")
+    return "\n".join(out)
 
 
 def splice_readme(readme: str, table: str) -> str:

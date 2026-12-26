@@ -36,3 +36,7 @@ skills/*/.backup/
 
 # Local presentation deck and report about the skills; never publish
 presentation/
+
+# Local placeholder files written by an editor memory tool
+.github/copilot-instructions.md
+.windsurf/

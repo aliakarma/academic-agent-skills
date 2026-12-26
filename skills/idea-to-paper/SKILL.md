@@ -2,6 +2,7 @@
 name: idea-to-paper
 description: Use when someone wants a complete new research paper or full LaTeX paper project generated from an idea instead of from an existing manuscript, for example from a title and abstract, a one-line idea, a research brief with gaps, research questions, methodology, or datasets, or notes and partial results. Defaults to an IEEE conference paper (IEEEtran) with TikZ figures and a verified references.bib. Trigger on "idea-to-paper", "write a paper from this title and abstract", "generate a full IEEE paper", "turn my idea into a paper", "draft a conference paper from this abstract", "make main.tex and references.bib". Not for polishing or revising an existing manuscript (universal-manuscript-polish), converting one to a venue template (paper-format-converter), or reviewer responses (response-to-reviewer).
 argument-hint: "<title + abstract | idea | research brief | path to notes> [--venue <name>] [--pages 6-8] [--min-refs 25] [--out <dir>]"
+compatibility: "Needs Python, LaTeX, Poppler, web access, and the literature-review and universal-manuscript-polish skills."
 ---
 
 # Idea to Paper

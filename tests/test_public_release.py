@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import generate_catalog  # noqa: E402
 from validate_skills import PRIVATE_TERMS, user_supplied_files, validate_privacy, validate_repo  # noqa: E402
 
-EXPECTED_SKILL_COUNT = 28                       # release 1.2.0; change together with the CATALOG table
+EXPECTED_SKILL_COUNT = 28                       # change together with the CATALOG table
 EXCLUDED_SKILLS = ("remove-ai-marks",)          # not part of the public collection
 LOCAL_ONLY = ("RELEASE_COMMIT_PLAN.md", "MANUAL_RELEASE_CHECKLIST.md", ".release-review/")
 ASD_RESTRICTED = ("skills/asd-ste100/references/ASD-STE100_ISSUE9.pdf",
@@ -76,7 +76,7 @@ def test_catalog_readme_and_filesystem_counts_agree():
     assert f"**{n} skills**" in readme
     table = readme.split(generate_catalog.README_START)[1].split(generate_catalog.README_END)[0]
     assert len(re.findall(r"^\| \[`", table, flags=re.M)) == n
-    assert len(re.findall(r"^\| \[`", catalog, flags=re.M)) == n
+    assert len(re.findall(r"^### \[`", catalog, flags=re.M)) == n
     # Every hand-written skill count in the README (prose, badge, alt text) must match the filesystem.
     counts = re.findall(r"(\d+)\*{0,2} (?:research )?skills\b|Skills-(\d+)%20", readme)
     assert counts and {a or b for a, b in counts} == {str(n)}

@@ -1,6 +1,7 @@
 ---
 name: manuscript-revision
 description: Use when a research manuscript (LaTeX .tex and .bib, with its figures, supplements, code, and data) must be revised in response to editor and reviewer comments, such as a major or minor revision, a revise-and-resubmit decision letter, a peer-review.md file of reviewer reports, or reviewers asking for new experiments, ablations, baselines, statistical tests, figures, references, or clarifications. Trigger on "address the reviewer comments", "revise my paper based on the reviews", "fix every reviewer comment", "major revision", "minor revision", "resubmission", "run the experiments the reviewers asked for". Covers the manuscript, figures, supplements, experiments, and the response letter together. Not for a response letter alone when the revision is already done (response-to-reviewer), a simulated review (peer-review), or language polish alone (universal-manuscript-polish).
+compatibility: "Needs Python, LaTeX, and the response-to-reviewer, reference-verify, universal-manuscript-polish, and text-humanizer skills. Requested experiments need whatever your own code needs."
 ---
 
 # Manuscript Revision

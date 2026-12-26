@@ -1,9 +1,12 @@
 ---
 name: research-workflow-map
 description: Use when a research or paper task spans more than one academic skill, when it is unclear which skill to run next, or when planning work from an idea (title and abstract) through gap finding, drafting, literature, code, review, figures, auditing, polishing, reference checks, and the cover letter. Also use when the user asks how the academic skills connect, what order to run them in, or what a skill needs before it starts.
+compatibility: "Needs Python only for the setup check. The skills it names must be installed to run."
 ---
 
 # Research Workflow Map
+
+> **Paths.** `${CLAUDE_SKILL_DIR}` is the folder that holds this SKILL.md. Claude Code fills it in. In other agents, replace it with that folder's path.
 
 This skill routes work across the 27 academic skills in this collection. It holds the run order, what each skill needs as input, and what it hands on. It does no research or writing itself. Pick the entry point, then invoke the named skills with the Skill tool and follow their own workflows.
 
@@ -26,7 +29,7 @@ The user brings an idea as a title and abstract, and optionally research questio
 | Step 9. Deep audit | `audit-paper` + `research-auditor` | The paper with its final figures, and the project folder | `audit.md` (I-001...) and `MASTER_PAPER_ASSESSMENT.md` (R-001...) |
 | Step 10. Repair | `repair-paper` | Both step 9 reports | Repaired paper, `REPAIR_REPORT.md` that accounts for every I- and R- ID |
 | Step 11. Polish | `universal-manuscript-polish` | The repaired paper | Polished paper |
-| Step 12. Remove AI patterns | `text-humanizer` + `clean-user-facing-text` | The polished paper | Natural, clean prose |
+| Step 12. Make the writing natural | `text-humanizer` + `clean-user-facing-text` | The polished paper | Natural, clean prose |
 | Step 13. Verify references | `reference-verify` | The final `.bib` | Every entry checked one by one against its publisher or registry record |
 | Step 14. Cover letter | `journal-cover-letter` | The final paper and the target journal | One-page cover letter that follows the journal's policy |
 
@@ -50,6 +53,16 @@ These skills sit outside the paper cycle. Run them when the task calls for them.
 | `asd-ste100` | Make an easy-to-read HTML explainer of a paper, project, or codebase in Simplified Technical English. The user must first download the ASD-STE100 PDF from the official ASD website and supply it |
 
 `math-audit`, `math-fix`, `math-lean`, `paper-format-converter`, and `asd-ste100` are manual only: do not start them yourself. Tell the user which command to type. Each math skill ends with a `NEXT STEP` line that names the next one.
+
+## Check the setup
+
+When the user asks what they need to install, or a skill stops because a tool is missing, run:
+
+```bash
+python "${CLAUDE_SKILL_DIR}/scripts/check_setup.py"
+```
+
+It lists the tools it found, what each missing one is for, and which installed skills are ready. It installs nothing.
 
 ## Who calls whom
 

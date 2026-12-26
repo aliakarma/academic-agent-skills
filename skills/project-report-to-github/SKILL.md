@@ -1,6 +1,7 @@
 ---
 name: project-report-to-github
 description: Use when a research folder holds a PROJECT_REPORT.md (or project_report.md, usually from paper-to-project-report) plus the paper's .tex and the user wants a runnable, tested, GitHub-ready code repository built from them in a Github/ folder. Trigger on "project report to github", "project-report-to-github", "build the repo from my report", "make a Github folder for this paper", "implement this paper as a repository", "turn the project report into code".
+compatibility: "Needs Python, plus whatever the generated research code needs."
 ---
 
 # Project Report to GitHub Repository
