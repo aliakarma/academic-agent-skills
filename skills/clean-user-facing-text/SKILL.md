@@ -1,6 +1,6 @@
 ---
 name: clean-user-facing-text
-description: Clean and finalize authorized natural-language text intended for readers by auditing suspicious invisible Unicode and rewriting prose while preserving facts, meaning, and the writer's voice. Use when the user asks to clean, humanize, polish, or finalize articles, manuscripts, reports, documentation, emails, product copy, UI text, Markdown, or HTML prose, or when a project rule or instruction file explicitly requires this workflow. Don't use for code-only tasks or undisclosed authorship evasion; leave code, commands, identifiers, paths, APIs, formulas, citations, required disclosures, and verbatim quotations unchanged.
+description: Final hygiene pass on finished, authorized text for readers. Audits and removes suspicious invisible Unicode, and rewrites formulaic prose only where a bundled scorer flags it, while preserving facts, meaning, and the writer's voice. Use when the user asks to find or strip hidden, invisible, or zero-width characters, or to clean or finalize text whose wording is settled (articles, manuscripts, reports, documentation, emails, UI text, Markdown, or HTML prose), or when a project rule or instruction file explicitly requires this workflow. Not for drafting, revising, humanizing, or critiquing prose (text-humanizer), code-only tasks, or undisclosed authorship evasion; leave code, commands, identifiers, paths, APIs, formulas, citations, required disclosures, and verbatim quotations unchanged.
 ---
 
 # Clean user-facing text
@@ -199,3 +199,5 @@ Run order and the full map: `research-workflow-map`. Invoke these with the Skill
 - **Needs first:** text from `text-humanizer`, or any reader-facing text.
 - **Uses during the run:** `text-humanizer` for deeper prose revision.
 - **Hands on to:** `reference-verify` (step 13). Outside the cycle: final delivery.
+
+Adapted from MIT-licensed projects. Keep [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) with every copy of this skill.

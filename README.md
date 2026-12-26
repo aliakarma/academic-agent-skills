@@ -472,7 +472,7 @@ npx skills add . --list
 |---|---|---|
 | `validate_skills.py` | Agent Skills frontmatter rules, `${CLAUDE_SKILL_DIR}` portability, relative links, privacy rules (personal paths, emails, undeclared binaries) | [scripts/validate_skills.py](scripts/validate_skills.py) |
 | `generate_catalog.py --check` | Ensures `skills/`, `docs/SKILLS_CATALOG.md`, and the `README.md` catalog table stay synchronized | [scripts/generate_catalog.py](scripts/generate_catalog.py) |
-| `pytest tests` | Validates structure, cross-skill routing links, `verify_bib.py` rules, `find_tikz.py`, `check_audit.py`, the math skills' checkers, and release-file exclusions | [tests/](tests/) |
+| `pytest tests` | Validates structure, cross-skill routing links, `verify_bib.py` rules, `find_tikz.py`, `check_audit.py`, the self-tests of the bundled scripts, and release-file exclusions | [tests/](tests/) |
 
 <img src="docs/assets/divider.svg" alt="" width="100%" />
 

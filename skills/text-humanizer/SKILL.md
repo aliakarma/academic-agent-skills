@@ -1,6 +1,6 @@
 ---
 name: text-humanizer
-description: Use when drafting, revising, editing, copyediting, proofreading, restructuring, or critiquing academic or professional prose (papers, abstracts, introductions, literature reviews, theses, proposals, reports, documentation, emails), when text reads as vague, generic, wordy, inflated, repetitive, over-hedged, overclaiming, or AI-sounding, when asked to make writing more natural, human, clear, specific, or author-driven, or when interpreting AI-detection or similarity results (Turnitin, iThenticate, GPTZero, AI percentages, false positives). Not for evading detectors, stripping watermarks or provenance, or code-only edits.
+description: Use when drafting, revising, editing, copyediting, proofreading, restructuring, or critiquing academic or professional prose (papers, abstracts, introductions, literature reviews, theses, proposals, reports, documentation, emails), when text reads as vague, generic, wordy, inflated, repetitive, over-hedged, overclaiming, or AI-sounding, when asked to make writing more natural, human, clear, specific, or author-driven, or when interpreting AI-detection or similarity results (Turnitin, iThenticate, GPTZero, AI percentages, false positives). Not for hidden-Unicode cleanup of finished text (clean-user-facing-text), evading detectors, stripping watermarks or provenance, or code-only edits.
 ---
 
 # Text Humanizer

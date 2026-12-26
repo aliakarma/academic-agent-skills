@@ -30,6 +30,18 @@ def test_related_sections_name_only_real_skills():
     assert {n: b for n, b in bad.items() if b} == {}
 
 
+# Skills with similar triggers. Each description must name the other one, so an agent can tell them apart.
+OVERLAPS = [("audit-paper", "research-auditor"), ("peer-review", "response-to-reviewer"),
+            ("manuscript-revision", "response-to-reviewer"), ("finding-gap", "literature-review"),
+            ("text-humanizer", "clean-user-facing-text")]
+
+
+def test_overlapping_skills_name_each_other_in_their_descriptions():
+    description = {n: re.search(r"^description: (.*)$", t, re.M).group(1) for n, t in SKILLS.items()}
+    missing = [f"{a} should name {b}" for x, y in OVERLAPS for a, b in ((x, y), (y, x)) if b not in description[a]]
+    assert missing == []
+
+
 def test_map_covers_every_skill_and_names_no_unknown_one():
     text = SKILLS[MAP]
     rows = set(re.findall(r"^\| ([a-z0-9-]+) \|", text, re.M))

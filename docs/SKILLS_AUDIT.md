@@ -15,14 +15,14 @@ Depth: every `SKILL.md` frontmatter was parsed and every body was scanned. Long 
 
 ## 1. Inventory
 
-**28 skills** and 164 published files under `skills/`. Generated cache folders (`__pycache__`, `.mypy_cache`,
+**28 skills** and 165 published files under `skills/`. Generated cache folders (`__pycache__`, `.mypy_cache`,
 `.ruff_cache`) are excluded by `.gitignore`.
 
 | Skill | Purpose | Files | Scripts | SKILL.md lines | Frontmatter beyond name and description |
 |---|---|---|---|---|---|
 | asd-ste100 | Offline HTML explainer in ASD-STE100 Simplified Technical English | 10 | 2 | 176 | argument-hint, disable-model-invocation, user-invocable |
 | audit-paper | Line-by-line forensic writing audit to `audit.md` | 3 | 1 | 81 | none |
-| clean-user-facing-text | Invisible-Unicode audit and prose finalization | 10 | 5 | 201 | none |
+| clean-user-facing-text | Invisible-Unicode audit and prose finalization | 11 | 5 | 203 | none |
 | figure-rebuild | Raster figure to LaTeX/TikZ with selectable text, a PowerPoint twin, and claim audit | 7 | 3 | 332 | none |
 | finding-gap | Evidence-grounded research-gap discovery with a source ledger | 7 | 1 | 142 | none |
 | highlighted-pdf-from-reviews | Highlighted revised manuscript keyed to reviewer-comment IDs | 8 | 2 | 80 | none |
@@ -108,10 +108,10 @@ Per-agent status is in [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md).
 |---|---|---|
 | "audit my paper" | audit-paper, research-auditor | Fixed. `audit-paper` covers the writing, `research-auditor` the research substance (claims, gap, prior work, journal fit). Each description names the other as the alternative, and neither lists the bare phrase as its own trigger |
 | "check my paper's math", "fix the audit issues" | math-audit, math-fix, audit-paper, repair-paper | Separated. The math skills are manual only and work in `audit/`. `audit-paper` and `repair-paper` cover the writing and use `audit.md` |
-| Rebuttal or reviewer response letter | peer-review, response-to-reviewer | Open. peer-review's description includes "help preparing a rebuttal or reviewer response letter" |
+| Rebuttal or reviewer response letter | peer-review, response-to-reviewer | Fixed. `response-to-reviewer` writes every letter. `peer-review` only analyses the comments and hands the letter over |
 | Reviewer-driven revision | manuscript-revision, response-to-reviewer | Separated. `manuscript-revision` edits the paper and calls `response-to-reviewer` for the letter. `response-to-reviewer` never edits the manuscript |
-| Research gap analysis, gap matrix | finding-gap, literature-review | Open. Both build gap matrices |
-| Prose humanizing | text-humanizer, clean-user-facing-text | Open. Overlapping rewrite scope |
+| Research gap analysis, gap matrix | finding-gap, literature-review | Fixed. `finding-gap` works before a draft exists, `literature-review` tests the claims of a drafted manuscript |
+| Prose humanizing | text-humanizer, clean-user-facing-text | Fixed. `text-humanizer` drafts and revises, `clean-user-facing-text` is the final pass on settled text and hidden Unicode |
 
 **Skills named but not included.** Descriptions route to `bibtex-validator`, `humanize-latex`, `MDPI-Format`,
 and `anthropic-skills:pptx`, which are not in this repository. Only `paper-to-pptx` depends on one.
@@ -142,7 +142,7 @@ None of these changes alters what a skill does, except where the Reason column s
 |---|---|---|
 | Secret scan (API keys, tokens, private keys, passwords) | all public files | None found. One pattern hit in `text-humanizer/references/bibliography.md` is a URL slug, not a credential |
 | ASD-STE100 specification and a reference guide made from it | `skills/asd-ste100/references/` | Not distributed. Both paths are in `.gitignore`. Users supply an authorized copy |
-| Pattern lists described as adapted from two MIT-licensed catalogs, without the upstream notices | `skills/clean-user-facing-text/` | Open. Listed in LICENSE_AND_ATTRIBUTION.md |
+| Skill adapted from an MIT-licensed project, with pattern lists from two more, without the upstream notices | `skills/clean-user-facing-text/` | Fixed. Notices in its `THIRD_PARTY_NOTICES.md`, credited in LICENSE_AND_ATTRIBUTION.md |
 | `-ExecutionPolicy Bypass` in a usage line | `paper-to-pptx` | Documented. It runs the bundled script only |
 | No `shell=True`, `os.system`, `eval`, `exec`, or unpickling in any bundled script | all scripts | None |
 | Downloaded archives are extracted only through `scripts/safe_extract.py` | paper-format-converter | Good practice |
@@ -150,8 +150,7 @@ None of these changes alters what a skill does, except where the Reason column s
 
 ## 8. Recommendations
 
-1. Disambiguate the remaining trigger overlaps in Section 5.
-2. Decide whether to drop the Claude Code fields from the seven affected skills for strict `skills-ref` compliance,
+1. Decide whether to drop the Claude Code fields from the seven affected skills for strict `skills-ref` compliance,
    accepting that the manual-only skills would then trigger automatically in Claude Code.
-3. Run each skill once end to end in Codex, Antigravity, and Cursor, and record the results in
+2. Run each skill once end to end in Codex, Antigravity, and Cursor, and record the results in
    PLATFORM_COMPATIBILITY.md.

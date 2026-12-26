@@ -1,6 +1,6 @@
 ---
 name: response-to-reviewer
-description: Use when creating, drafting, updating, restructuring, or verifying a Response to Reviewers document, rebuttal letter, point-by-point reply, or author response for a revised manuscript or journal/conference resubmission, especially when reviewer comments and revised manuscript or supplementary files (.tex, .pdf, .docx) are provided. Also use when a manuscript changed after the response letter was written and its page or line references may be stale.
+description: Use when creating, drafting, updating, restructuring, or verifying a Response to Reviewers document, rebuttal letter, point-by-point reply, or author response for a revised manuscript or journal/conference resubmission, especially when reviewer comments and revised manuscript or supplementary files (.tex, .pdf, .docx) are provided. Also use when a manuscript changed after the response letter was written and its page or line references may be stale. Not for a simulated review (peer-review) or for revising the manuscript itself (manuscript-revision).
 ---
 
 # Response to Reviewer

@@ -6,6 +6,20 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `skills/clean-user-facing-text/THIRD_PARTY_NOTICES.md`: the MIT notices of the three projects this skill adapts
+  (PyModel/watermark-remover, blader/humanizer, conorbronsdon/avoid-ai-writing). `docs/LICENSE_AND_ATTRIBUTION.md`
+  now credits all three.
+- `tests/test_selftests.py` runs the self-test of every skill script that has one, and replaces
+  `tests/test_math_checkers.py`. The cover-letter check is skipped where LaTeX is missing.
+
+### Changed
+
+- Descriptions of `peer-review`, `response-to-reviewer`, `finding-gap`, `literature-review`, `text-humanizer`, and
+  `clean-user-facing-text` no longer claim the same requests, and each names the skill to use instead.
+  `peer-review` hands response letters to `response-to-reviewer`. `tests/test_skill_links.py` checks the pairs.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

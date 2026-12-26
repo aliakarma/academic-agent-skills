@@ -52,7 +52,8 @@ does not apply to it or grant any permission for it.
 
 | Material | Location | Owner and terms |
 |---|---|---|
-| Rewrite-pattern and word-replacement lists that the skill says it adapted from the public `blader/humanizer` and `conorbronsdon/avoid-ai-writing` catalogs (described there as MIT-licensed) | `skills/clean-user-facing-text/` (`scripts/score_stylometry.py`, `references/detectors.md`) | Their authors. The upstream license notices are not yet included. This is an open item for the maintainer |
+| The `clean-user-facing-text` skill, adapted from [PyModel/watermark-remover](https://github.com/PyModel/watermark-remover) | `skills/clean-user-facing-text/` | Copyright (c) 2026 elkaix, Mohamed Elkholy and contributors. MIT. Notice in [THIRD_PARTY_NOTICES.md](../skills/clean-user-facing-text/THIRD_PARTY_NOTICES.md) |
+| Rewrite patterns from [blader/humanizer](https://github.com/blader/humanizer) and word-replacement entries from [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | `skills/clean-user-facing-text/` (`scripts/score_stylometry.py`, `references/detectors.md`) | Copyright (c) 2025 Siqi Chen and Copyright (c) 2026 Conor Bronsdon. MIT. Notices in the same file |
 | Cited publications, standards, and web pages | Bibliographies and reference files in several skills | Their publishers and authors. The skills cite and summarize them. They do not reproduce them |
 
 Software that the skills call but that this repository does not include (Python packages, LaTeX, Poppler, Node.js

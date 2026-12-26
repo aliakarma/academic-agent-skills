@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: Simulate a rigorous multi-reviewer Q1 journal peer review with three independent expert reviewers and an area chair meta-reviewer. Use this skill whenever the user wants a peer review of a research manuscript, pre-submission feedback on a paper, evaluation of a draft for journal or conference submission, help preparing a rebuttal or reviewer response letter, assessment of manuscript quality or submission readiness, or any kind of academic peer review simulation. Also trigger when the user says "review my paper", "peer review", "manuscript feedback", "submission readiness", "reviewer comments", "paper critique", "journal review", "check my paper before submission", "what would reviewers say", "simulate review", or shares a .tex/.bib file and asks for review feedback. Trigger even for partial reviews like "review just the methods section" or "check my experimental setup". Do NOT trigger for repository audits, code reviews, or non-academic document reviews.
+description: Simulate a rigorous multi-reviewer Q1 journal peer review with three independent expert reviewers and an area chair meta-reviewer. Use this skill whenever the user wants a peer review of a research manuscript, pre-submission feedback on a paper, evaluation of a draft for journal or conference submission, assessment of manuscript quality or submission readiness, or any kind of academic peer review simulation. Also trigger when the user says "review my paper", "peer review", "manuscript feedback", "submission readiness", "paper critique", "journal review", "check my paper before submission", "what would reviewers say", "simulate review", or shares a .tex/.bib file and asks for review feedback. Trigger even for partial reviews like "review just the methods section" or "check my experimental setup". Do NOT trigger for writing a response letter or rebuttal (response-to-reviewer), revising the paper for real reviews (manuscript-revision), or code and repository reviews.
 ---
 
 # Elite Multi-Reviewer Peer Review System
@@ -320,7 +320,7 @@ When the user provides reviewer comments, produce:
 
 1. **Reviewer Concern Analysis** — For each reviewer comment: classify as (a) valid and must address, (b) valid but minor, (c) addressable with existing data, (d) based on misunderstanding, (e) unreasonable/out of scope
 2. **Response Strategy** — For each concern: recommended approach (new experiment, rewrite, clarification, polite pushback, concede and revise)
-3. **Draft Response Letter** — Structured point-by-point responses in standard rebuttal format
+3. **Response Letter** — Hand off to `response-to-reviewer`, which writes the letter and checks its page, line, and number references. If it is not installed, say so and draft structured point-by-point responses here
 4. **Revision Plan** — What needs to change in the manuscript and where
 
 ---
@@ -346,4 +346,4 @@ Run order and the full map: `research-workflow-map`. Invoke these with the Skill
 
 - **Paper cycle:** step 6 of 14.
 - **Needs first:** the paper and its repository (steps 1 to 5), or any manuscript.
-- **Hands on to:** `manuscript-revision` (step 7: treat the simulated reports as reviewer comments).
+- **Hands on to:** `manuscript-revision` (step 7: treat the simulated reports as reviewer comments). In Rebuttal Prep mode, `response-to-reviewer` for the letter.
